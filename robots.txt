@@ -1,0 +1,11 @@
+User-agent: *
+Allow: /
+
+# Las paginas de reserva no se indexan: cada negocio reparte su propio enlace y
+# no aporta nada que Google liste un directorio a medio llenar.
+Disallow: /r/
+Disallow: /certi/
+Disallow: /gracias
+Disallow: /panel
+
+Sitemap: https://certi-reservas.netlify.app/sitemap.xml

@@ -1,0 +1,92 @@
+# Sitio estático: no hay nada que compilar.
+#
+# `publish = "."` significa que se sube esta carpeta tal cual. Con `command`
+# vacío, Netlify no gasta minutos de compilación — que en el plan gratuito son
+# el recurso que de verdad se comparte entre sitios.
+
+[build]
+  publish = "."
+  command = ""
+
+
+# =============================================================================
+# CABECERAS DE SEGURIDAD
+# =============================================================================
+# Ninguna cambia el aspecto de la página. Todas cierran un hueco concreto.
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+
+    # ---- Content-Security-Policy -------------------------------------------
+    # La defensa de fondo. El código de este sitio escapa todo lo que pinta,
+    # así que hoy no hay XSS; la CSP es lo que limita el daño el día que se
+    # cuele uno. Sin ella, un solo descuido da control total de la página.
+    #
+    # Cada origen está aquí porque algo lo necesita. Si se añade una librería
+    # nueva y no carga, es que falta su origen — y conviene pensárselo antes de
+    # añadirlo.
+    #
+    #   script-src   'self' + jsdelivr (supabase-js). 'unsafe-inline' hace
+    #                falta porque las páginas llevan <script> en línea; se
+    #                podría quitar moviéndolos a ficheros, y sería mejor.
+    #   connect-src  Supabase, que es adonde van las consultas y el login.
+    #   style-src    'unsafe-inline' por los atributos style= del HTML.
+    #   img-src      data: para los iconos en línea.
+    #   frame-ancestors 'none'  — nadie puede meter este sitio en un iframe.
+    #                Es la versión moderna de X-Frame-Options y la que de
+    #                verdad impide el clickjacking sobre el formulario de alta.
+    #   form-action 'self'  — un formulario no puede enviarse a otro dominio.
+    #   base-uri 'none'  — impide que un <base> inyectado redirija las rutas
+    #                relativas a un servidor ajeno.
+    Content-Security-Policy = "default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://xpxlbtwvwoaysvzuvjtm.supabase.co wss://xpxlbtwvwoaysvzuvjtm.supabase.co; form-action 'self'; frame-ancestors 'none'; base-uri 'none'; object-src 'none'"
+
+    # ---- HSTS ---------------------------------------------------------------
+    # Obliga al navegador a usar HTTPS durante un año, incluso si alguien
+    # escribe http:// a mano. Cierra la ventana en que una red hostil podría
+    # interceptar la primera petición.
+    #
+    # `preload` está puesto a propósito pero NO se ha enviado a la lista de
+    # precarga. Si algún día se envía, hay que saber que salir de esa lista
+    # tarda meses: no lo hagas hasta estar seguro del dominio definitivo.
+    Strict-Transport-Security = "max-age=31536000; includeSubDomains; preload"
+
+    # Redundante con `frame-ancestors`, para navegadores viejos.
+    X-Frame-Options = "DENY"
+
+    # Impide que el navegador adivine el tipo de un fichero. Sin esto, algo
+    # subido como texto puede acabar ejecutándose como script.
+    X-Content-Type-Options = "nosniff"
+
+    # Al salir hacia otro sitio no se filtra la ruta completa. Importa porque
+    # las direcciones de reserva llevan el nombre del negocio.
+    Referrer-Policy = "strict-origin-when-cross-origin"
+
+    # El sitio no necesita ninguna de estas capacidades. Negarlas por escrito
+    # evita que una dependencia futura las pida por su cuenta.
+    Permissions-Policy = "geolocation=(), microphone=(), camera=(), payment=(), usb=(), magnetometer=(), accelerometer=()"
+
+    # No compartir recursos con otros orígenes.
+    Cross-Origin-Opener-Policy = "same-origin"
+    Cross-Origin-Resource-Policy = "same-origin"
+
+
+# ---- Caché ------------------------------------------------------------------
+# El HTML no se cachea. Si se corrige una errata en la política de privacidad,
+# el visitante la ve en su siguiente visita y no dentro de un año.
+[[headers]]
+  for = "/*.html"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+[[headers]]
+  for = "/logo.png"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
+
+# config.js queda FUERA del caché largo a propósito: es el fichero que se toca
+# para cambiar un WhatsApp o la ficha de Play, y esos cambios deben verse ya.
+[[headers]]
+  for = "/config.js"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"

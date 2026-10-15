@@ -1,0 +1,56 @@
+# Netlify — reglas de rutas
+#
+# Se leen DE ARRIBA ABAJO y gana la primera que encaja. El orden de este fichero
+# es por tanto parte de su significado: mover una línea cambia el sitio.
+#
+# Netlify sirve antes cualquier fichero que exista de verdad, así que /logo.png,
+# /sitio.css y /app.js nunca entran aquí.
+
+# ---- Páginas, sin el .html a la vista --------------------------------------
+# La dirección que se comparte es /privacidad, no /privacidad.html. El 200 es
+# deliberado (reescritura, no redirección): la barra de direcciones conserva la
+# forma limpia.
+/privacidad          /privacidad.html        200
+/condiciones         /condiciones.html       200
+/eliminar-cuenta     /eliminar-cuenta.html   200
+/soporte             /soporte.html           200
+/gracias             /gracias.html           200
+/panel               /panel.html             200
+
+# Quien llegue con el .html escrito a mano acaba en la forma buena. 301 para que
+# los buscadores no indexen dos direcciones con el mismo contenido.
+/privacidad.html         /privacidad        301
+/condiciones.html        /condiciones       301
+/eliminar-cuenta.html    /eliminar-cuenta   301
+/soporte.html            /soporte           301
+/panel.html              /panel             301
+
+# Direcciones usadas en versiones anteriores de la app, que ya están instaladas
+# en teléfonos ajenos y no se pueden cambiar. Se mantienen para siempre.
+/privacidad_turno    /privacidad     301
+/condiciones_turno   /condiciones    301
+/terminos            /condiciones    301
+
+# Atajo para mandarselo a un administrador que se quedo fuera. Es la consulta
+# que mas urge: sin contrasena no puede abrir su negocio esa manana.
+/recuperar-clave     /soporte        301
+/clave               /soporte        301
+
+# ---- Reservas ---------------------------------------------------------------
+# Cada negocio comparte /r/su-nombre. Ese fichero no existe: el negocio no es
+# una carpeta, es un dato que la página lee de la URL. Sin esta regla, Netlify
+# devolvería 404.
+#
+# /r/ a secas, sin negocio, muestra el listado de negocios disponibles.
+/r/*     /reservar.html   200
+/r/      /reservar.html   200
+/r       /reservar.html   200
+
+# Compatibilidad: mientras vivió dentro del sitio corporativo, los enlaces
+# repartidos tenían la forma /certi/su-nombre. Siguen funcionando.
+/certi/*   /reservar.html   200
+
+# ---- Todo lo demás ----------------------------------------------------------
+# Sin comodín final a propósito. Una dirección inventada debe dar 404 de verdad
+# —Netlify usa 404.html automáticamente— y no la portada con estado 200, que
+# ensucia los buscadores y esconde enlaces rotos.

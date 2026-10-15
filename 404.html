@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0F1B2D">
+
+    <title>Página no encontrada · CERTI</title>
+    <meta name="robots" content="noindex">
+
+    <link rel="icon" type="image/png" href="/logo.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/sitio.css">
+</head>
+<body>
+
+    <header class="barra">
+        <div class="envoltura barra-fila">
+            <a href="/" class="marca">
+                <img src="/logo.png" alt="">
+                <b>CERTI</b>
+            </a>
+            <nav class="barra-nav">
+                <a href="/soporte">Soporte</a>
+                <a href="/#registro" class="boton boton-oro boton-chico">Empieza gratis</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="cierre" style="min-height:64vh;display:flex;align-items:center">
+        <div class="envoltura">
+            <div style="font-size:54px;margin-bottom:14px">🔍</div>
+            <h2>Esta página no existe</h2>
+            <p>
+                Puede que el enlace esté mal escrito o que el negocio que buscabas ya no
+                esté disponible. Si te lo pasó un negocio, pídele que te lo reenvíe.
+            </p>
+            <div class="cierre-botones">
+                <a href="/" class="boton boton-oscuro">Ir al inicio</a>
+                <a href="/soporte" class="boton boton-oro">Soporte</a>
+            </div>
+        </div>
+    </main>
+
+    <footer class="pie-sitio">
+        <div class="envoltura">
+            <div class="pie-baja" style="border:0;padding-top:0">
+                <span>© <span id="anio">2026</span> Zyntech Solutions IT</span>
+                <span>
+                    <a href="/privacidad">Privacidad</a> ·
+                    <a href="/condiciones">Condiciones</a>
+                </span>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.getElementById('anio').textContent = new Date().getFullYear();
+    </script>
+</body>
+</html>

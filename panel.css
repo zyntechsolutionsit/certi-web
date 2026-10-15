@@ -1,0 +1,187 @@
+/* =============================================================================
+   CERTI — estilos del panel de consulta
+   =============================================================================
+   Se monta encima de `sitio.css`, del que hereda la paleta y los botones.
+   Va aparte porque el panel lo usa una persona trabajando, con la laptop
+   abierta en el mostrador: aquí manda la densidad y que se lea de un vistazo,
+   no la presentación.
+   ========================================================================== */
+
+.panel-body { background: var(--crema); }
+
+/* ---------- Entrar ---------- */
+.login-marco {
+    min-height: 100vh;
+    display: flex; align-items: center; justify-content: center;
+    padding: 24px 20px;
+    background:
+        radial-gradient(900px 440px at 70% -10%, rgba(201, 168, 76, .18), transparent 60%),
+        linear-gradient(165deg, var(--noche), var(--noche-2) 60%, var(--noche-3));
+}
+.login-caja {
+    background: #fff; border-radius: 22px; padding: 38px 34px;
+    width: 100%; max-width: 27rem;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, .35);
+}
+.login-marca {
+    display: flex; align-items: center; gap: 10px; margin-bottom: 22px;
+}
+.login-marca img { width: 30px; height: 30px; border-radius: 8px; }
+.login-marca b { font-size: 16px; letter-spacing: 2.5px; font-weight: 800; }
+.login-caja h1 {
+    font-size: 1.55rem; font-weight: 800; letter-spacing: -.5px;
+    margin-bottom: 8px;
+}
+.login-nota { color: var(--gris); font-size: .95rem; margin-bottom: 24px; }
+.login-pie {
+    margin-top: 20px; font-size: .86rem; color: var(--gris); text-align: center;
+}
+.login-pie a { color: var(--noche); font-weight: 600; }
+
+/* ---------- Barra del panel ---------- */
+.panel-barra {
+    background: var(--noche); color: #fff;
+    position: sticky; top: 0; z-index: 40;
+}
+.panel-barra-fila {
+    max-width: 1080px; margin: 0 auto; padding: 0 20px;
+    height: 62px; display: flex; align-items: center;
+    justify-content: space-between; gap: 14px;
+}
+.panel-barra-dcha { display: flex; align-items: center; gap: 12px; }
+.panel-quien { font-size: 13px; color: #8FACC7; }
+.selector-negocio {
+    background: rgba(255, 255, 255, .09);
+    border: 1px solid rgba(255, 255, 255, .2);
+    color: #fff; border-radius: 9px; padding: 8px 11px;
+    font-size: 14px; font-family: inherit; max-width: 15rem;
+}
+.selector-negocio option { color: var(--texto); }
+
+/* En móvil el correo sobra: ocupa más de lo que informa. */
+@media (max-width: 620px) {
+    .panel-quien { display: none; }
+}
+
+.panel-cuerpo { max-width: 1080px; margin: 0 auto; padding: 22px 20px 60px; }
+
+/* ---------- Selector de día ---------- */
+.dia-barra {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 12px; margin-bottom: 20px;
+}
+.dia-flecha {
+    width: 42px; height: 42px; flex-shrink: 0;
+    border: 1px solid var(--borde); background: #fff;
+    border-radius: 11px; font-size: 22px; line-height: 1;
+    color: var(--noche); cursor: pointer; font-family: inherit;
+}
+.dia-flecha:hover { background: var(--crema-2); border-color: var(--dorado); }
+.dia-centro { text-align: center; flex: 1; min-width: 0; }
+.dia-texto {
+    font-size: 1.1rem; font-weight: 800; letter-spacing: -.3px;
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.dia-hoy {
+    margin-top: 2px; background: none; border: 0; cursor: pointer;
+    color: var(--gris); font-size: .84rem; font-weight: 600;
+    text-decoration: underline; font-family: inherit;
+}
+.dia-hoy:hover { color: var(--noche); }
+
+/* ---------- Cifras del día ---------- */
+.resumen-cifras {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    gap: 12px; margin-bottom: 20px;
+}
+.cifra {
+    background: #fff; border: 1px solid var(--borde);
+    border-radius: 13px; padding: 15px 12px; text-align: center;
+}
+.cifra-valor { font-size: 1.45rem; font-weight: 800; letter-spacing: -.5px; }
+.cifra-etiqueta {
+    font-size: .74rem; color: var(--gris); text-transform: uppercase;
+    letter-spacing: .9px; margin-top: 3px; font-weight: 700;
+}
+@media (max-width: 620px) {
+    .resumen-cifras { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* ---------- Filtros ---------- */
+.filtros {
+    display: flex; gap: 8px; margin-bottom: 18px;
+    overflow-x: auto; padding-bottom: 4px;
+}
+.filtro {
+    flex-shrink: 0; padding: 8px 15px; border-radius: 999px;
+    border: 1px solid var(--borde); background: #fff;
+    font-size: 13.5px; font-weight: 600; color: var(--gris-2);
+    cursor: pointer; font-family: inherit;
+}
+.filtro:hover { border-color: var(--dorado); }
+.filtro.activo {
+    background: var(--noche); border-color: var(--noche); color: #fff;
+}
+
+/* ---------- Tarjeta de turno ---------- */
+.turno {
+    display: flex; align-items: stretch; gap: 16px;
+    background: #fff; border: 1px solid var(--borde);
+    border-radius: 14px; padding: 15px 18px; margin-bottom: 11px;
+}
+.turno-cancelado { opacity: .55; }
+.turno-cancelado .turno-cliente { text-decoration: line-through; }
+
+.turno-hora {
+    flex-shrink: 0; width: 5.2rem;
+    display: flex; flex-direction: column; justify-content: center;
+    border-right: 1px solid var(--borde); padding-right: 14px;
+}
+.turno-hora b { font-size: 1.05rem; font-weight: 800; }
+.turno-hora span { font-size: .76rem; color: var(--gris); margin-top: 1px; }
+
+.turno-cuerpo { flex: 1; min-width: 0; }
+.turno-cliente {
+    font-size: 1rem; font-weight: 700; margin-bottom: 2px;
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.turno-servicio { font-size: .9rem; color: var(--gris-2); }
+.turno-extra { font-size: .82rem; color: var(--gris); margin-top: 3px; }
+.turno-manual { color: var(--dorado); font-weight: 700; }
+
+.turno-dcha {
+    flex-shrink: 0; display: flex; flex-direction: column;
+    align-items: flex-end; justify-content: center; gap: 7px;
+}
+.turno-precio { font-size: 1.05rem; font-weight: 800; }
+.turno-estado {
+    color: #fff; font-size: .72rem; font-weight: 700;
+    padding: 3px 10px; border-radius: 999px;
+    text-transform: uppercase; letter-spacing: .5px; white-space: nowrap;
+}
+
+/* En pantalla estrecha la tarjeta se apila: en tres columnas no cabe un
+   nombre largo sin partirse de forma ilegible. */
+@media (max-width: 560px) {
+    .turno { flex-direction: column; gap: 10px; padding: 14px 16px; }
+    .turno-hora {
+        width: auto; border-right: 0; padding-right: 0;
+        flex-direction: row; align-items: baseline; gap: 8px;
+        border-bottom: 1px solid var(--borde); padding-bottom: 8px;
+    }
+    .turno-dcha { flex-direction: row; align-items: center; justify-content: space-between; }
+}
+
+/* ---------- Estados vacíos ---------- */
+.cargando-panel, .vacio-panel {
+    background: #fff; border: 1px dashed var(--borde);
+    border-radius: 14px; padding: 42px 22px;
+    text-align: center; color: var(--gris); font-size: .95rem;
+}
+
+/* ---------- Pie ---------- */
+.panel-pie {
+    text-align: center; padding: 26px 20px 40px;
+    color: var(--gris); font-size: .85rem;
+}
+.panel-pie a { color: var(--noche); font-weight: 600; }

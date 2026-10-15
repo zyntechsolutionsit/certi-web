@@ -1,0 +1,197 @@
+/* =============================================================================
+   CERTI Web — estilos propios
+   =============================================================================
+   Deliberadamente NO reutiliza css/styles.css del sitio: aquí manda la marca
+   CERTI (azul noche y dorado), no la de Zyntech (cian y azul). Son dos
+   productos distintos y el cliente que llega a reservar viene de Instagram o de
+   un WhatsApp, no del sitio corporativo.
+
+   Mantener los ficheros separados también significa que tocar esta página
+   nunca puede romper el sitio que ya está en producción.
+   ========================================================================== */
+
+:root {
+    --noche: #0F1B2D;
+    --noche-2: #16243A;
+    --dorado: #C9A84C;
+    --crema: #F5F0E8;
+    --borde: #D6C9A8;
+    --texto: #0F1B2D;
+    --gris: #8A7A60;
+    --gris-2: #4A5568;
+    --verde: #27AE60;
+    --rojo: #B4241F;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { -webkit-font-smoothing: antialiased; }
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background: var(--crema);
+    color: var(--texto);
+    line-height: 1.55;
+    min-height: 100vh;
+}
+
+.envoltorio { max-width: 520px; margin: 0 auto; padding: 0 16px 60px; }
+
+/* ---------- Cabecera del negocio ---------- */
+.portada {
+    background: linear-gradient(160deg, var(--noche), var(--noche-2));
+    color: #fff;
+    padding: 28px 20px 30px;
+    text-align: center;
+}
+.portada-marca {
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+    margin-bottom: 20px; opacity: .75;
+}
+.portada-marca img { width: 22px; height: 22px; border-radius: 6px; }
+.portada-marca span { font-size: 12px; letter-spacing: 2px; font-weight: 700; }
+
+.negocio-nombre { font-size: 26px; font-weight: 800; line-height: 1.2; }
+.negocio-meta { color: #8FACC7; font-size: 13px; margin-top: 6px; }
+.negocio-estrellas { color: var(--dorado); font-size: 14px; margin-top: 8px; font-weight: 600; }
+
+/* ---------- Pasos ---------- */
+.pasos {
+    display: flex; gap: 6px; justify-content: center;
+    padding: 16px 0 4px;
+}
+.paso-punto {
+    width: 28px; height: 4px; border-radius: 2px;
+    background: var(--borde); transition: background .25s;
+}
+.paso-punto.activo { background: var(--dorado); }
+
+.titulo-paso {
+    font-size: 19px; font-weight: 800; margin: 18px 0 4px;
+}
+.sub-paso { color: var(--gris); font-size: 13px; margin-bottom: 16px; }
+
+/* ---------- Tarjetas seleccionables ---------- */
+.opcion {
+    width: 100%; text-align: left; cursor: pointer;
+    background: #fff; border: 1.5px solid var(--borde);
+    border-radius: 14px; padding: 15px 16px; margin-bottom: 10px;
+    display: flex; align-items: center; gap: 12px;
+    font-family: inherit; font-size: 15px; color: var(--texto);
+    transition: border-color .18s, transform .1s;
+}
+.opcion:hover { border-color: var(--dorado); }
+.opcion:active { transform: scale(.99); }
+.opcion.elegida { border-color: var(--dorado); border-width: 2px; background: #FFFDF7; }
+
+.opcion-cuerpo { flex: 1; min-width: 0; }
+.opcion-titulo { font-weight: 700; }
+.opcion-nota { color: var(--gris); font-size: 12.5px; margin-top: 2px; }
+.opcion-precio { font-weight: 800; color: var(--noche); white-space: nowrap; }
+
+/* ---------- Días ---------- */
+.dias { display: flex; gap: 8px; overflow-x: auto; padding: 4px 0 12px; }
+.dia {
+    flex: 0 0 auto; width: 62px; cursor: pointer;
+    background: #fff; border: 1.5px solid var(--borde); border-radius: 12px;
+    padding: 10px 0; text-align: center; font-family: inherit;
+    transition: border-color .18s;
+}
+.dia.elegida { border-color: var(--dorado); border-width: 2px; background: var(--noche); color: #fff; }
+.dia-semana { font-size: 11px; text-transform: uppercase; color: var(--gris); font-weight: 700; }
+.dia.elegida .dia-semana { color: var(--dorado); }
+.dia-numero { font-size: 20px; font-weight: 800; line-height: 1.2; }
+.dia-mes { font-size: 10px; color: var(--gris); }
+.dia.elegida .dia-mes { color: #8FACC7; }
+
+/* ---------- Horas ---------- */
+.staff-bloque { margin-bottom: 20px; }
+.staff-nombre {
+    font-size: 13px; font-weight: 800; color: var(--gris-2);
+    margin-bottom: 8px; display: flex; align-items: center; gap: 6px;
+}
+.horas { display: grid; grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); gap: 8px; }
+.hora {
+    cursor: pointer; background: #fff; border: 1.5px solid var(--borde);
+    border-radius: 10px; padding: 11px 0; font-family: inherit;
+    font-size: 14px; font-weight: 700; color: var(--texto);
+    transition: border-color .18s;
+}
+.hora:hover { border-color: var(--dorado); }
+.hora.elegida { border-color: var(--dorado); border-width: 2px; background: var(--noche); color: var(--dorado); }
+
+/* ---------- Botones ---------- */
+.boton {
+    width: 100%; cursor: pointer; font-family: inherit;
+    border: none; border-radius: 14px; padding: 15px;
+    font-size: 15.5px; font-weight: 800;
+    display: flex; align-items: center; justify-content: center; gap: 9px;
+    transition: opacity .18s;
+}
+.boton:disabled { opacity: .45; cursor: not-allowed; }
+.boton-oro { background: var(--dorado); color: var(--noche); }
+.boton-noche { background: var(--noche); color: #fff; }
+.boton-google { background: #fff; color: #3c4043; border: 1.5px solid var(--borde); }
+.boton-whatsapp { background: #25D366; color: #fff; }
+.boton-texto {
+    background: none; border: none; color: var(--gris); cursor: pointer;
+    font-family: inherit; font-size: 14px; font-weight: 700;
+    padding: 14px; width: 100%; margin-top: 4px;
+}
+
+/* ---------- Resumen y estados ---------- */
+.resumen {
+    background: #fff; border: 1.5px solid var(--borde);
+    border-radius: 16px; padding: 18px; margin-bottom: 18px;
+}
+.resumen-fila {
+    display: flex; justify-content: space-between; gap: 14px;
+    padding: 9px 0; font-size: 14.5px;
+}
+.resumen-fila + .resumen-fila { border-top: 1px solid var(--crema); }
+.resumen-clave { color: var(--gris); }
+.resumen-valor { font-weight: 700; text-align: right; }
+.resumen-total { font-size: 19px; font-weight: 800; color: var(--noche); }
+
+.aviso {
+    border-radius: 12px; padding: 13px 15px; font-size: 13.5px;
+    margin-bottom: 14px; line-height: 1.5;
+}
+.aviso-error { background: rgba(180,36,31,.10); color: var(--rojo); font-weight: 600; }
+.aviso-info { background: rgba(201,168,76,.13); color: #6B5A28; }
+
+.vacio { text-align: center; color: var(--gris); font-size: 14px; padding: 34px 20px; line-height: 1.6; }
+
+.cargando { display: flex; justify-content: center; padding: 50px 0; }
+.giro {
+    width: 30px; height: 30px; border: 3px solid var(--borde);
+    border-top-color: var(--dorado); border-radius: 50%;
+    animation: girar .8s linear infinite;
+}
+@keyframes girar { to { transform: rotate(360deg); } }
+
+.exito { text-align: center; padding: 34px 10px; }
+.exito-marca {
+    width: 72px; height: 72px; border-radius: 36px; background: rgba(39,174,96,.13);
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 18px; font-size: 38px;
+}
+.exito h2 { font-size: 23px; font-weight: 800; margin-bottom: 8px; }
+.exito p { color: var(--gris); font-size: 14.5px; margin-bottom: 22px; }
+
+.pie {
+    text-align: center; padding: 30px 16px 10px;
+    color: var(--gris); font-size: 12px; line-height: 1.7;
+}
+.pie a { color: var(--gris-2); font-weight: 700; text-decoration: none; }
+
+.oculto { display: none !important; }
+
+/* ---------- Directorio (sin slug en la URL) ---------- */
+.buscador {
+    width: 100%; font-family: inherit; font-size: 15px;
+    padding: 13px 15px; border-radius: 12px;
+    border: 1.5px solid var(--borde); background: #fff; color: var(--texto);
+    margin-bottom: 14px;
+}
+.buscador:focus { outline: none; border-color: var(--dorado); }

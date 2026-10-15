@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0F1B2D">
+
+    <title>Panel · CERTI</title>
+    <meta name="description" content="Consulta la agenda de tu negocio desde el navegador.">
+
+    <!-- No se indexa: es una pantalla privada, no una página del sitio. -->
+    <meta name="robots" content="noindex, nofollow">
+
+    <link rel="icon" type="image/png" href="/logo.png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/sitio.css">
+    <link rel="stylesheet" href="/panel.css">
+</head>
+<body class="panel-body">
+
+    <!-- ================= ENTRAR =================
+         Correo y contraseña, igual que BusinessLoginScreen en la app. NO hay
+         botón de Google: Google es para los clientes que reservan, no para los
+         negocios. Así esta pantalla no necesita ninguna configuración de OAuth. -->
+    <section id="pantalla-login" class="login-marco">
+        <div class="login-caja">
+            <div class="login-marca">
+                <img src="/logo.png" alt="">
+                <b>CERTI</b>
+            </div>
+            <h1>Panel de consulta</h1>
+            <p class="login-nota">
+                Entra con el mismo correo y contraseña que usas en la app.
+            </p>
+
+            <div id="login-aviso" class="registro-aviso" hidden></div>
+
+            <form id="form-login">
+                <div class="campo">
+                    <label for="correo">Correo</label>
+                    <input id="correo" type="email" autocomplete="username" placeholder="tunegocio@gmail.com">
+                </div>
+                <div class="campo">
+                    <label for="clave">Contraseña</label>
+                    <input id="clave" type="password" autocomplete="current-password" placeholder="••••••••">
+                </div>
+                <button type="submit" id="btn-entrar" class="boton boton-oro" style="width:100%">
+                    Entrar
+                </button>
+            </form>
+
+            <p class="login-pie">
+                ¿Olvidaste la contraseña?
+                <a href="/soporte#clave">Aquí te explicamos cómo recuperarla.</a>
+            </p>
+            <p class="login-pie" style="margin-top:18px">
+                <strong>Esta pantalla solo consulta.</strong> Para crear turnos,
+                editar servicios o cobrar, usa la app.
+            </p>
+        </div>
+    </section>
+
+    <!-- ================= PANEL ================= -->
+    <div id="pantalla-panel" hidden>
+
+        <header class="panel-barra">
+            <div class="panel-barra-fila">
+                <div class="marca">
+                    <img src="/logo.png" alt="">
+                    <b>CERTI</b>
+                </div>
+                <div class="panel-barra-dcha">
+                    <select id="selector-negocio" class="selector-negocio" hidden></select>
+                    <span id="quien" class="panel-quien"></span>
+                    <button id="btn-salir" class="boton boton-linea boton-chico">Salir</button>
+                </div>
+            </div>
+        </header>
+
+        <main class="panel-cuerpo">
+
+            <!-- Día -->
+            <div class="dia-barra">
+                <button id="dia-antes" class="dia-flecha" aria-label="Día anterior">‹</button>
+                <div class="dia-centro">
+                    <div id="dia-texto" class="dia-texto">—</div>
+                    <button id="dia-hoy" class="dia-hoy">Hoy</button>
+                </div>
+                <button id="dia-despues" class="dia-flecha" aria-label="Día siguiente">›</button>
+            </div>
+
+            <!-- Resumen del día -->
+            <div class="resumen-cifras" id="resumen"></div>
+
+            <!-- Filtro por estado -->
+            <div class="filtros" id="filtros"></div>
+
+            <!-- Las tarjetas -->
+            <div id="lista-turnos"></div>
+
+        </main>
+
+        <footer class="panel-pie">
+            <p>
+                Vista de solo lectura · <a href="/">Inicio</a> ·
+                <a href="/soporte">Soporte</a>
+            </p>
+        </footer>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+    <script src="/config.js"></script>
+    <script src="/panel.js"></script>
+</body>
+</html>

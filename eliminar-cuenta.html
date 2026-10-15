@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0F1B2D">
+
+    <title>Eliminar mi cuenta · CERTI</title>
+    <meta name="description" content="Cómo eliminar tu cuenta de CERTI y todos tus datos, desde la app o sin tenerla instalada.">
+
+    <link rel="icon" type="image/png" href="/logo.png">
+    <link rel="canonical" href="https://certi-reservas.netlify.app/eliminar-cuenta">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/sitio.css">
+</head>
+<body>
+
+    <header class="barra">
+        <div class="envoltura barra-fila">
+            <a href="/" class="marca">
+                <img src="/logo.png" alt="">
+                <b>CERTI</b>
+            </a>
+            <nav class="barra-nav">
+                <a href="/privacidad">Privacidad</a>
+                <a href="/condiciones">Condiciones</a>
+                <a href="/#registro" class="boton boton-oro boton-chico">Empieza gratis</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="doc">
+        <a href="/" class="volver">← Volver al inicio</a>
+
+        <div class="doc-cabeza">
+            <h1>Eliminar mi cuenta</h1>
+            <p class="doc-fecha">
+                Aplicación: <strong>CERTI</strong> (<code>com.turnosync.app</code>)<br>
+                Desarrollador: <strong>Zyntech Solutions IT</strong>
+            </p>
+        </div>
+
+        <p>
+            Puedes eliminar tu cuenta de CERTI y todos tus datos personales cuando quieras.
+            No hace falta dar explicaciones ni hablar con nadie. Hay dos caminos.
+        </p>
+
+        <h2>Opción 1 — Desde la app (inmediato)</h2>
+        <p>Es el camino rápido: se ejecuta al momento, sin esperar respuesta de nadie.</p>
+        <ol>
+            <li>Abre <strong>CERTI</strong> en tu teléfono.</li>
+            <li>Entra en la pestaña <strong>Perfil</strong>.</li>
+            <li>Baja hasta <strong>«Eliminar mi cuenta»</strong>.</li>
+            <li>Confirma. Es definitivo y no se puede deshacer.</li>
+        </ol>
+
+        <div class="doc-nota">
+            <p>
+                <strong>Si administras un negocio</strong>, antes de eliminar tu cuenta
+                tendrás que transferir el negocio a otro administrador o cerrarlo. La app
+                te lo indicará. Es para que un local activo no se quede sin nadie que pueda
+                gestionarlo mientras sus clientes siguen teniendo citas.
+            </p>
+        </div>
+
+        <h2>Opción 2 — Sin la app instalada</h2>
+        <p>
+            Si ya la desinstalaste o no puedes acceder, pídelo por escrito. Rellena el
+            formulario o envía un correo: cualquiera de los dos vale.
+        </p>
+
+        <div class="demo-caja" style="margin:24px 0">
+            <form name="eliminar-cuenta" method="POST" data-netlify="true" netlify-honeypot="empresa-web" action="/gracias">
+                <input type="hidden" name="form-name" value="eliminar-cuenta">
+
+                <p class="trampa">
+                    <label>No rellenar: <input name="empresa-web" tabindex="-1" autocomplete="off"></label>
+                </p>
+
+                <div class="campo">
+                    <label for="correo">Correo de tu cuenta de CERTI *</label>
+                    <input id="correo" name="correo" type="email" required placeholder="tucorreo@gmail.com">
+                    <p class="campo-ayuda">
+                        Escríbenos desde este mismo correo o indícalo aquí. Necesitamos
+                        comprobar que la cuenta es tuya antes de borrar nada.
+                    </p>
+                </div>
+
+                <div class="campo">
+                    <label for="nombre">Tu nombre</label>
+                    <input id="nombre" name="nombre" type="text" placeholder="Como aparece en tu cuenta">
+                </div>
+
+                <div class="campo">
+                    <label for="motivo">Motivo (opcional)</label>
+                    <textarea id="motivo" name="motivo" placeholder="No es obligatorio, pero nos ayuda a mejorar."></textarea>
+                </div>
+
+                <button type="submit" class="boton boton-oscuro" style="width:100%">
+                    Solicitar la eliminación
+                </button>
+            </form>
+        </div>
+
+        <p>
+            O escribe directamente a
+            <a href="mailto:zyntech.solutions.it@gmail.com?subject=Eliminar%20mi%20cuenta%20de%20CERTI&amp;body=Solicito%20la%20eliminaci%C3%B3n%20de%20mi%20cuenta%20de%20CERTI.%0A%0ACorreo%20de%20la%20cuenta%3A%20">zyntech.solutions.it@gmail.com</a>
+            con el asunto «Eliminar mi cuenta de CERTI».
+        </p>
+        <p>
+            <strong>Plazo:</strong> confirmamos la identidad y eliminamos la cuenta en un
+            máximo de <strong>15 días hábiles</strong>. Te avisamos por correo cuando esté
+            hecho.
+        </p>
+
+        <h2>Qué se elimina</h2>
+        <ul>
+            <li>Tu perfil: nombre, correo y foto.</li>
+            <li>Tu credencial de acceso y el vínculo con tu cuenta de Google.</li>
+            <li>Los dispositivos registrados para recibir notificaciones.</li>
+            <li>Tus reservas futuras, que quedan canceladas.</li>
+            <li>Las calificaciones que dejaste.</li>
+        </ul>
+
+        <h2>Qué se conserva, y por qué</h2>
+        <p>
+            Las citas que <strong>ya fueron atendidas</strong> permanecen en el historial
+            del negocio, pero <strong>desligadas de ti</strong>: queda el servicio, la fecha
+            y el importe, sin tu nombre ni tu correo. Nadie puede volver a relacionar ese
+            registro contigo.
+        </p>
+        <p>
+            El motivo es simple: esa cita es una venta del negocio. Si al cerrar tu cuenta
+            desapareciera, el negocio perdería parte de su contabilidad por una decisión
+            tuya que no le corresponde asumir.
+        </p>
+        <div class="tabla-marco">
+            <table class="doc-tabla">
+                <thead>
+                    <tr><th>Dato</th><th>Qué pasa</th><th>Cuánto dura</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>Perfil, correo, foto</td><td>Se elimina</td><td>Inmediato</td></tr>
+                    <tr><td>Identificadores de notificación</td><td>Se elimina</td><td>Inmediato</td></tr>
+                    <tr><td>Reservas futuras</td><td>Se cancelan y se eliminan</td><td>Inmediato</td></tr>
+                    <tr><td>Citas ya atendidas</td><td>Se anonimizan</td><td>Permanece el registro contable, sin tus datos</td></tr>
+                    <tr><td>Registros de fallos de la app</td><td>Se borran solos</td><td>30 días</td></tr>
+                    <tr><td>Copias de seguridad</td><td>Se sobrescriben en el ciclo normal</td><td>Hasta 30 días</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="doc-nota">
+            <p>
+                <strong>Es irreversible.</strong> No guardamos una copia por si cambias de
+                idea. Si vuelves a CERTI más adelante, empezarás con una cuenta nueva y sin
+                historial.
+            </p>
+        </div>
+
+        <h2>¿Solo quieres dejar de recibir avisos?</h2>
+        <p>
+            No hace falta borrar la cuenta. Desactiva las notificaciones de CERTI en los
+            ajustes de tu teléfono, o desde <strong>Perfil → Notificaciones</strong> dentro
+            de la app. Tus reservas siguen funcionando.
+        </p>
+
+        <h2>Dudas</h2>
+        <p>
+            Escribe a <a href="mailto:zyntech.solutions.it@gmail.com">zyntech.solutions.it@gmail.com</a>.
+            Más detalle sobre el tratamiento de datos, en la
+            <a href="/privacidad">política de privacidad</a>.
+        </p>
+    </main>
+
+    <footer class="pie-sitio">
+        <div class="envoltura">
+            <div class="pie-baja" style="border:0;padding-top:0">
+                <span>© <span id="anio">2026</span> Zyntech Solutions IT</span>
+                <span>
+                    <a href="/">Inicio</a> ·
+                    <a href="/privacidad">Privacidad</a> ·
+                    <a href="/condiciones">Condiciones</a>
+                </span>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.getElementById('anio').textContent = new Date().getFullYear();
+    </script>
+</body>
+</html>

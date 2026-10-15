@@ -1,0 +1,433 @@
+/* =============================================================================
+   CERTI — estilos del sitio (portada, legales, eliminar cuenta)
+   =============================================================================
+   Separado a propósito de `styles.css`, que es del bookeador.
+
+   El bookeador lo abre un cliente que ya decidió reservar: llega de un WhatsApp,
+   quiere una hora y se va. El sitio lo abre alguien que todavía no sabe qué es
+   esto. Son dos trabajos distintos, y mezclarlos significaba que retocar la
+   portada podía romper una reserva en curso.
+
+   Comparten la paleta —noche y dorado— porque son el mismo producto.
+   ========================================================================== */
+
+:root {
+    --noche: #0F1B2D;
+    --noche-2: #16243A;
+    --noche-3: #1E3050;
+    --dorado: #C9A84C;
+    --dorado-claro: #E0C475;
+    --crema: #F5F0E8;
+    --crema-2: #FBF8F3;
+    --borde: #E2D9C4;
+    --texto: #0F1B2D;
+    --gris: #6B6250;
+    --gris-2: #4A5568;
+    --verde: #27AE60;
+
+    --radio: 16px;
+    --ancho: 1080px;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html {
+    -webkit-font-smoothing: antialiased;
+    scroll-behavior: smooth;
+    /* El ancla no queda pegada bajo la barra fija. */
+    scroll-padding-top: 80px;
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background: var(--crema);
+    color: var(--texto);
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+img { max-width: 100%; display: block; }
+a { color: inherit; }
+
+.envoltura {
+    max-width: var(--ancho);
+    margin: 0 auto;
+    padding-left: 20px;
+    padding-right: 20px;
+}
+
+/* ---------- Barra superior ---------- */
+.barra {
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(15, 27, 45, .92);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(201, 168, 76, .18);
+}
+.barra-fila {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 16px; height: 64px;
+}
+.marca { display: flex; align-items: center; gap: 10px; text-decoration: none; color: #fff; }
+.marca img { width: 30px; height: 30px; border-radius: 8px; }
+.marca b { font-size: 17px; letter-spacing: 2.5px; font-weight: 800; }
+.barra-nav { display: flex; align-items: center; gap: 26px; }
+.barra-nav a {
+    color: #C5D2E0; text-decoration: none; font-size: 14px; font-weight: 500;
+    transition: color .2s;
+}
+.barra-nav a:hover { color: var(--dorado); }
+
+/* En móvil los enlaces sobran: el botón es lo único que importa. */
+@media (max-width: 720px) {
+    .barra-nav a:not(.boton) { display: none; }
+}
+
+/* ---------- Botones ---------- */
+.boton {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    padding: 13px 24px; border-radius: 999px;
+    font-size: 15px; font-weight: 700; text-decoration: none;
+    border: 1.5px solid transparent; cursor: pointer;
+    transition: transform .15s, box-shadow .2s, background .2s;
+    font-family: inherit; line-height: 1.2; text-align: center;
+}
+.boton:hover { transform: translateY(-1px); }
+.boton:active { transform: translateY(0); }
+
+.boton-oro {
+    background: linear-gradient(135deg, var(--dorado), var(--dorado-claro));
+    color: var(--noche);
+    box-shadow: 0 6px 18px rgba(201, 168, 76, .32);
+}
+.boton-oro:hover { box-shadow: 0 10px 26px rgba(201, 168, 76, .42); }
+
+.boton-linea { border-color: rgba(255, 255, 255, .35); color: #fff; }
+.boton-linea:hover { border-color: var(--dorado); color: var(--dorado); }
+
+.boton-oscuro { background: var(--noche); color: #fff; }
+.boton-oscuro:hover { background: var(--noche-3); }
+
+.boton-chico { padding: 10px 18px; font-size: 14px; }
+
+/* ---------- Portada ---------- */
+.heroe {
+    background:
+        radial-gradient(1100px 520px at 78% -8%, rgba(201, 168, 76, .20), transparent 62%),
+        linear-gradient(165deg, var(--noche), var(--noche-2) 55%, var(--noche-3));
+    color: #fff;
+    padding: 76px 0 88px;
+}
+.heroe-grid {
+    display: grid; grid-template-columns: 1.05fr .95fr;
+    gap: 56px; align-items: center;
+}
+.sello {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(201, 168, 76, .14);
+    border: 1px solid rgba(201, 168, 76, .3);
+    color: var(--dorado-claro);
+    padding: 7px 15px; border-radius: 999px;
+    font-size: 12.5px; font-weight: 700; letter-spacing: .4px;
+    margin-bottom: 22px;
+}
+.heroe h1 {
+    font-size: clamp(2.1rem, 5.2vw, 3.35rem);
+    line-height: 1.12; font-weight: 800; letter-spacing: -1px;
+    margin-bottom: 20px;
+}
+.oro { color: var(--dorado); }
+.heroe-bajada {
+    font-size: clamp(1rem, 2.1vw, 1.16rem);
+    color: #C5D2E0; max-width: 33rem; margin-bottom: 32px;
+}
+.heroe-botones { display: flex; flex-wrap: wrap; gap: 13px; }
+.heroe-nota {
+    margin-top: 22px; font-size: 13.5px; color: #8FACC7;
+    display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+}
+
+/* ---------- Maqueta del teléfono ---------- */
+/* Un teléfono dibujado con CSS, no una captura: no se queda desfasado cuando
+   la app cambia, y pesa cero. */
+.telefono {
+    width: 275px; margin: 0 auto;
+    background: #0A1322;
+    border: 9px solid #223349;
+    border-radius: 36px;
+    padding: 16px 14px 20px;
+    box-shadow: 0 28px 60px rgba(0, 0, 0, .45);
+}
+.telefono-cima { text-align: center; margin-bottom: 16px; }
+.telefono-cima .nombre { font-size: 17px; font-weight: 800; }
+.telefono-cima .meta { font-size: 11.5px; color: #8FACC7; margin-top: 2px; }
+.telefono-titulo {
+    font-size: 11px; letter-spacing: 1.4px; color: var(--dorado);
+    font-weight: 700; margin-bottom: 9px;
+}
+.horas { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; }
+.hora {
+    background: rgba(255, 255, 255, .07);
+    border: 1px solid rgba(255, 255, 255, .13);
+    border-radius: 9px; padding: 9px 0;
+    text-align: center; font-size: 12.5px; font-weight: 600; color: #DCE6F0;
+}
+.hora.elegida {
+    background: var(--dorado); border-color: var(--dorado);
+    color: var(--noche); font-weight: 800;
+}
+.hora.ida { opacity: .26; text-decoration: line-through; }
+.telefono-pie {
+    margin-top: 16px; background: var(--dorado); color: var(--noche);
+    text-align: center; padding: 11px; border-radius: 11px;
+    font-weight: 800; font-size: 14px;
+}
+
+/* ---------- Secciones ---------- */
+.seccion { padding: 80px 0; }
+.seccion-clara { background: var(--crema-2); }
+.seccion-oscura { background: var(--noche); color: #fff; }
+
+.seccion-cabeza { text-align: center; max-width: 42rem; margin: 0 auto 52px; }
+.seccion-cabeza h2 {
+    font-size: clamp(1.65rem, 3.6vw, 2.35rem);
+    font-weight: 800; letter-spacing: -.6px; line-height: 1.2;
+    margin-bottom: 14px;
+}
+.seccion-cabeza p { color: var(--gris); font-size: 1.05rem; }
+.seccion-oscura .seccion-cabeza p { color: #A8BACD; }
+
+/* ---------- Rejillas ---------- */
+.rejilla { display: grid; gap: 22px; }
+.rejilla-3 { grid-template-columns: repeat(3, 1fr); }
+.rejilla-2 { grid-template-columns: repeat(2, 1fr); }
+.rejilla-4 { grid-template-columns: repeat(4, 1fr); }
+
+/* ---------- Tarjetas ---------- */
+.tarjeta {
+    background: #fff; border: 1px solid var(--borde);
+    border-radius: var(--radio); padding: 28px 24px;
+    transition: transform .2s, box-shadow .2s;
+}
+.tarjeta:hover { transform: translateY(-3px); box-shadow: 0 14px 34px rgba(15, 27, 45, .1); }
+.tarjeta h3 { font-size: 1.08rem; font-weight: 700; margin-bottom: 9px; }
+.tarjeta p { color: var(--gris); font-size: .95rem; }
+.tarjeta-icono {
+    width: 46px; height: 46px; border-radius: 13px;
+    background: linear-gradient(135deg, rgba(201, 168, 76, .18), rgba(201, 168, 76, .07));
+    border: 1px solid rgba(201, 168, 76, .3);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 21px; margin-bottom: 17px;
+}
+
+/* Dolores: lo que pasa hoy sin CERTI. */
+.dolor {
+    background: #fff; border: 1px solid var(--borde);
+    border-left: 3px solid #C0392B;
+    border-radius: 12px; padding: 20px 22px;
+}
+.dolor b { display: block; margin-bottom: 5px; font-size: .98rem; }
+.dolor span { color: var(--gris); font-size: .92rem; }
+
+/* Pasos numerados. */
+.paso { position: relative; padding-left: 58px; }
+.paso-num {
+    position: absolute; left: 0; top: 0;
+    width: 42px; height: 42px; border-radius: 12px;
+    background: var(--dorado); color: var(--noche);
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 800; font-size: 17px;
+}
+.paso h3 { font-size: 1.05rem; font-weight: 700; margin-bottom: 7px; }
+.paso p { color: var(--gris); font-size: .95rem; }
+.seccion-oscura .paso p { color: #A8BACD; }
+
+/* Rubros. */
+.rubro {
+    background: rgba(255, 255, 255, .05);
+    border: 1px solid rgba(255, 255, 255, .11);
+    border-radius: 13px; padding: 22px 18px; text-align: center;
+}
+.rubro .emo { font-size: 27px; display: block; margin-bottom: 9px; }
+.rubro b { font-size: .97rem; font-weight: 700; }
+
+/* ---------- Demo ---------- */
+.demo-caja {
+    background: #fff; border: 1px solid var(--borde);
+    border-radius: 22px; padding: 38px;
+    box-shadow: 0 18px 48px rgba(15, 27, 45, .09);
+}
+.campo { margin-bottom: 17px; }
+.campo label {
+    display: block; font-size: .86rem; font-weight: 700;
+    margin-bottom: 7px; color: var(--gris-2);
+}
+.campo input, .campo select, .campo textarea {
+    width: 100%; padding: 13px 15px;
+    border: 1.5px solid var(--borde); border-radius: 11px;
+    font-size: 15px; font-family: inherit; color: var(--texto);
+    background: var(--crema-2); transition: border-color .2s, background .2s;
+}
+.campo input:focus, .campo select:focus, .campo textarea:focus {
+    outline: none; border-color: var(--dorado); background: #fff;
+}
+.campo textarea { resize: vertical; min-height: 88px; }
+.campo-ayuda { font-size: .8rem; color: var(--gris); margin-top: 6px; }
+
+/* Trampa para robots: invisible para quien usa la página, irresistible para
+   un formulario rellenado por un script. No se usa `display:none` porque
+   algunos robots lo detectan. */
+.trampa { position: absolute; left: -9999px; opacity: 0; height: 0; overflow: hidden; }
+
+.demo-lado { display: flex; flex-direction: column; justify-content: center; }
+.demo-lista { list-style: none; margin: 24px 0 0; }
+.demo-lista li {
+    display: flex; gap: 12px; align-items: flex-start;
+    margin-bottom: 15px; font-size: .97rem; color: #C5D2E0;
+}
+.demo-lista .tic {
+    color: var(--dorado); font-weight: 800; flex-shrink: 0; font-size: 1.05rem;
+}
+
+/* ---------- Cierre ---------- */
+.cierre { background: var(--crema-2); padding: 76px 0; text-align: center; }
+.cierre h2 {
+    font-size: clamp(1.6rem, 3.6vw, 2.25rem); font-weight: 800;
+    letter-spacing: -.6px; margin-bottom: 14px;
+}
+.cierre p { color: var(--gris); max-width: 34rem; margin: 0 auto 30px; }
+.cierre-botones { display: flex; gap: 13px; justify-content: center; flex-wrap: wrap; }
+
+/* ---------- Pie ---------- */
+.pie-sitio {
+    background: var(--noche); color: #8FACC7;
+    padding: 50px 0 34px; font-size: .9rem;
+}
+.pie-grid {
+    display: grid; grid-template-columns: 1.4fr 1fr 1fr;
+    gap: 36px; margin-bottom: 34px;
+}
+.pie-sitio h4 {
+    color: #fff; font-size: .82rem; letter-spacing: 1.4px;
+    margin-bottom: 15px; font-weight: 700;
+}
+.pie-sitio ul { list-style: none; }
+.pie-sitio li { margin-bottom: 10px; }
+.pie-sitio a { color: #8FACC7; text-decoration: none; transition: color .2s; }
+.pie-sitio a:hover { color: var(--dorado); }
+.pie-baja {
+    border-top: 1px solid rgba(255, 255, 255, .1);
+    padding-top: 22px; display: flex; justify-content: space-between;
+    gap: 14px; flex-wrap: wrap; font-size: .84rem;
+}
+
+/* ---------- Páginas de texto (legales) ---------- */
+.doc { max-width: 47rem; margin: 0 auto; padding: 54px 20px 80px; }
+.doc-cabeza { margin-bottom: 38px; padding-bottom: 26px; border-bottom: 2px solid var(--borde); }
+.doc-cabeza h1 {
+    font-size: clamp(1.75rem, 4vw, 2.4rem); font-weight: 800;
+    letter-spacing: -.6px; margin-bottom: 10px;
+}
+.doc-fecha { color: var(--gris); font-size: .9rem; }
+.doc h2 {
+    font-size: 1.28rem; font-weight: 700; margin: 38px 0 13px;
+    padding-top: 6px;
+}
+.doc h3 { font-size: 1.04rem; font-weight: 700; margin: 24px 0 9px; }
+.doc p, .doc li { color: var(--gris-2); margin-bottom: 13px; }
+.doc ul, .doc ol { padding-left: 24px; margin-bottom: 17px; }
+.doc li { margin-bottom: 8px; }
+.doc a { color: var(--noche); font-weight: 600; }
+.doc strong { color: var(--texto); }
+
+.doc-nota {
+    background: var(--crema-2); border: 1px solid var(--borde);
+    border-left: 3px solid var(--dorado);
+    border-radius: 12px; padding: 19px 22px; margin: 22px 0;
+}
+.doc-nota p:last-child { margin-bottom: 0; }
+
+.doc-tabla { width: 100%; border-collapse: collapse; margin: 18px 0 24px; font-size: .92rem; }
+.doc-tabla th, .doc-tabla td {
+    text-align: left; padding: 11px 13px;
+    border-bottom: 1px solid var(--borde); vertical-align: top;
+}
+.doc-tabla th { background: var(--crema-2); font-weight: 700; font-size: .85rem; }
+.doc-tabla td { color: var(--gris-2); }
+.tabla-marco { overflow-x: auto; }
+
+.volver {
+    display: inline-flex; align-items: center; gap: 7px;
+    color: var(--gris); text-decoration: none; font-size: .9rem;
+    font-weight: 600; margin-bottom: 26px;
+}
+.volver:hover { color: var(--noche); }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 960px) {
+    .heroe-grid { grid-template-columns: 1fr; gap: 46px; }
+    .heroe { padding: 54px 0 66px; text-align: center; }
+    .heroe-bajada { margin-left: auto; margin-right: auto; }
+    .heroe-botones, .heroe-nota { justify-content: center; }
+    .rejilla-3, .rejilla-4 { grid-template-columns: repeat(2, 1fr); }
+    .pie-grid { grid-template-columns: 1fr 1fr; }
+}
+
+@media (max-width: 640px) {
+    .seccion { padding: 58px 0; }
+    .rejilla-2, .rejilla-3, .rejilla-4 { grid-template-columns: 1fr; }
+    .demo-caja { padding: 26px 20px; }
+    .pie-grid { grid-template-columns: 1fr; gap: 28px; }
+    .heroe-botones .boton { width: 100%; }
+    .telefono { width: 250px; }
+}
+
+/* ---------- Formulario de alta ---------- */
+/* Escribe en la misma tabla que la pantalla de suscripcion de la app, asi que
+   se parece a ella a proposito: quien vea las dos debe reconocer el mismo
+   tramite, no dos formularios distintos. */
+
+.registro-titulo {
+    font-size: .8rem; letter-spacing: 1.4px; font-weight: 800;
+    color: var(--dorado); text-transform: uppercase;
+    margin: 26px 0 15px; padding-bottom: 9px;
+    border-bottom: 1px solid var(--borde);
+}
+.registro-titulo:first-child { margin-top: 0; }
+
+/* Prefijo del pais pegado al campo. Va fuera del input y no dentro del valor
+   para que quien escriba no pueda borrarlo sin darse cuenta. */
+.campo-prefijo { display: flex; align-items: stretch; }
+.campo-prefijo span {
+    display: flex; align-items: center;
+    padding: 0 13px;
+    background: var(--borde); color: var(--gris-2);
+    border: 1.5px solid var(--borde); border-right: 0;
+    border-radius: 11px 0 0 11px;
+    font-size: 15px; font-weight: 700; white-space: nowrap;
+}
+.campo-prefijo input { border-radius: 0 11px 11px 0; }
+
+.campo-acepto {
+    display: flex; gap: 11px; align-items: flex-start;
+    margin: 22px 0; font-size: .9rem; color: var(--gris-2);
+    cursor: pointer;
+}
+.campo-acepto input {
+    width: 19px; height: 19px; margin-top: 1px;
+    flex-shrink: 0; accent-color: var(--dorado); cursor: pointer;
+}
+.campo-acepto a { color: var(--noche); font-weight: 600; }
+
+/* Un solo hueco para los mensajes, arriba del formulario. Antes de esto cada
+   campo llevaba el suyo y la caja saltaba de alto al aparecer y desaparecer. */
+.registro-aviso {
+    padding: 14px 17px; border-radius: 11px;
+    font-size: .92rem; font-weight: 600; margin-bottom: 20px;
+    border: 1px solid transparent;
+}
+.registro-aviso.error {
+    background: #FDEDEC; border-color: #F0B7B2; color: #8C1D18;
+}
+.registro-aviso.aviso {
+    background: #FEF7E6; border-color: #E8D08A; color: #6B5310;
+}

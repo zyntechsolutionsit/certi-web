@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <meta name="theme-color" content="#0F1B2D">
+    <meta name="description" content="Reserva tu turno en segundos. Elige el servicio, el día y la hora. Sin llamar y sin esperar.">
+
+    <title>CERTI · Reserva tu turno</title>
+
+    <link rel="icon" type="image/png" href="logo.png">
+    <link rel="apple-touch-icon" href="logo.png">
+
+    <!-- Open Graph: esta página se comparte por WhatsApp e Instagram, así que
+         la vista previa del enlace es parte del producto. -->
+    <meta property="og:title" content="Reserva tu turno · CERTI">
+    <meta property="og:description" content="Elige el servicio, el día y la hora. Sin llamar y sin esperar.">
+    <meta property="og:type" content="website">
+
+    <!-- Esta página NO se indexa: cada negocio comparte su propio enlace y no
+         aporta nada que Google liste el directorio a medio llenar. -->
+    <meta name="robots" content="noindex, follow">
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <header class="portada" id="portada">
+        <div class="portada-marca"><img src="logo.png" alt=""><span>CERTI</span></div>
+        <div class="negocio-nombre">Cargando…</div>
+    </header>
+
+    <main class="envoltorio">
+        <div id="vista">
+            <div class="cargando"><div class="giro"></div></div>
+        </div>
+
+        <footer class="pie">
+            <p>Reservas gestionadas con <b>CERTI</b></p>
+            <!-- Las paginas legales viven en este mismo sitio, asi que los
+                 enlaces vuelven a ser relativos y no dependen de ningun dominio. -->
+            <p style="margin-top:6px">
+                <a href="/privacidad">Privacidad</a> ·
+                <a href="/condiciones">Condiciones</a> ·
+                <a href="/">Qué es CERTI</a>
+            </p>
+        </footer>
+    </main>
+
+    <!-- supabase-js desde CDN: sin build, sin npm, sin servidor. Es el mismo
+         cliente que usa la app móvil, corriendo en el navegador. -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+    <script src="config.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>

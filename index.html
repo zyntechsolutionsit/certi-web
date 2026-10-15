@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0F1B2D">
+
+    <title>CERTI · Tus clientes reservan solos, tú atiendes</title>
+    <meta name="description" content="CERTI es la agenda de reservas para cualquier negocio que trabaje con citas: barberías, spas, consultorios, talleres, veterinarias, clases. Tus clientes eligen servicio, día y hora desde el celular.">
+
+    <link rel="icon" type="image/png" href="/logo.png">
+    <link rel="apple-touch-icon" href="/logo.png">
+    <link rel="canonical" href="https://certi-reservas.netlify.app/">
+
+    <meta property="og:title" content="CERTI · Tus clientes reservan solos">
+    <meta property="og:description" content="La agenda que contesta por ti. Reservas desde el celular, sin llamadas y sin libreta. Para cualquier negocio que trabaje con citas.">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="/logo.png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/sitio.css">
+</head>
+<body>
+
+    <header class="barra">
+        <div class="envoltura barra-fila">
+            <a href="/" class="marca">
+                <img src="/logo.png" alt="">
+                <b>CERTI</b>
+            </a>
+            <nav class="barra-nav">
+                <a href="#problema">El problema</a>
+                <a href="#como">Cómo funciona</a>
+                <a href="#rubros">Para quién</a>
+                <a href="#registro" class="boton boton-oro boton-chico">Empieza gratis</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+
+        <!-- ================= PORTADA =================
+             El gancho no habla de software, habla de la noche contestando
+             mensajes. Quien llega aquí no busca una app: busca dejar de hacer
+             eso. Y no se nombra ningún rubro: CERTI sirve a cualquier negocio
+             que trabaje con citas. -->
+        <section class="heroe">
+            <div class="envoltura heroe-grid">
+                <div>
+                    <span class="sello">● 30 días gratis · sin tarjeta</span>
+                    <h1>Tus clientes reservan solos.<br><span class="oro">Tú solo atiendes.</span></h1>
+                    <p class="heroe-bajada">
+                        Se acabó contestar «¿tienes campo mañana?» a las once de la
+                        noche. Tu cliente abre un enlace, ve las horas libres de
+                        verdad y reserva en tres toques. Tú ves la agenda del día
+                        cuadrada desde el celular.
+                    </p>
+                    <div class="heroe-botones">
+                        <a href="#registro" class="boton boton-oro">Empieza gratis</a>
+                        <a href="#como" class="boton boton-linea">Ver cómo funciona</a>
+                    </div>
+                    <p class="heroe-nota">
+                        <span>✓ Tu cliente no descarga nada</span>
+                        <span>·</span>
+                        <span>✓ Listo en una tarde</span>
+                    </p>
+                </div>
+
+                <!-- Maqueta dibujada con CSS, no una captura: no se queda
+                     desfasada en la próxima versión y pesa cero.
+
+                     Va rotando entre rubros distintos porque es la forma más
+                     corta de enseñar que esto no es para un solo gremio. Vale
+                     más que una frase diciéndolo. -->
+                <div>
+                    <div class="telefono">
+                        <div class="telefono-cima">
+                            <div class="nombre" id="demo-negocio">Barbería Don Luis</div>
+                            <div class="meta" id="demo-servicio">Corte clásico · 30 min · $8</div>
+                        </div>
+                        <div class="telefono-titulo" id="demo-quien">HOY · CON CARLOS</div>
+                        <div class="horas">
+                            <div class="hora ida">9:00</div>
+                            <div class="hora ida">9:30</div>
+                            <div class="hora">10:00</div>
+                            <div class="hora">10:30</div>
+                            <div class="hora elegida">11:00</div>
+                            <div class="hora">11:30</div>
+                            <div class="hora ida">12:00</div>
+                            <div class="hora">15:00</div>
+                            <div class="hora">15:30</div>
+                        </div>
+                        <div class="telefono-pie">Reservar 11:00</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= EL PROBLEMA ================= -->
+        <section class="seccion" id="problema">
+            <div class="envoltura">
+                <div class="seccion-cabeza">
+                    <h2>Hoy tu agenda vive en tres sitios a la vez</h2>
+                    <p>La libreta del mostrador, tu WhatsApp y tu memoria. Y ninguno de los tres se avisa entre sí.</p>
+                </div>
+
+                <div class="rejilla rejilla-3">
+                    <div class="dolor">
+                        <b>Contestas a deshora</b>
+                        <span>El cliente escribe cuando puede, no cuando abres. Si tardas en responder, se va al de al lado.</span>
+                    </div>
+                    <div class="dolor">
+                        <b>Dos citas a la misma hora</b>
+                        <span>Una la apuntó tu compañero en la libreta, la otra la cerraste tú por WhatsApp. Alguien espera de pie.</span>
+                    </div>
+                    <div class="dolor">
+                        <b>No llegan y no avisan</b>
+                        <span>Ese hueco ya no lo vende nadie. Nadie le recordó al cliente que tenía hora contigo.</span>
+                    </div>
+                    <div class="dolor">
+                        <b>No sabes cuánto hiciste</b>
+                        <span>Cerrar la caja es sumar de memoria. Y saber qué servicio deja más, imposible.</span>
+                    </div>
+                    <div class="dolor">
+                        <b>Si tú no estás, nadie sabe nada</b>
+                        <span>La agenda está en tu cabeza y en tu teléfono. Tu equipo no puede consultarla.</span>
+                    </div>
+                    <div class="dolor">
+                        <b>Obligar a bajar una app</b>
+                        <span>Pedirle a un cliente nuevo que instale algo para pedir una cita es perderlo antes de empezar.</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= CÓMO FUNCIONA ================= -->
+        <section class="seccion seccion-oscura" id="como">
+            <div class="envoltura">
+                <div class="seccion-cabeza">
+                    <h2>Un enlace. Eso es todo lo que repartes.</h2>
+                    <p>Lo pegas en tu estado de WhatsApp, en la bio de Instagram o en un cartel con código QR.</p>
+                </div>
+
+                <div class="rejilla rejilla-3">
+                    <div class="paso">
+                        <div class="paso-num">1</div>
+                        <h3>Entra y elige servicio</h3>
+                        <p>Ve tus servicios con precio y duración reales. Sin preguntar cuánto cuesta.</p>
+                    </div>
+                    <div class="paso">
+                        <div class="paso-num">2</div>
+                        <h3>Ve las horas libres</h3>
+                        <p>Solo las que de verdad están libres, con el nombre de quién atiende. Las ocupadas ni aparecen.</p>
+                    </div>
+                    <div class="paso">
+                        <div class="paso-num">3</div>
+                        <h3>Reserva y recibe aviso</h3>
+                        <p>Queda confirmada al instante. Le llega recordatorio antes de la cita, sin que tú hagas nada.</p>
+                    </div>
+                </div>
+
+                <div class="seccion-cabeza" style="margin-top:72px">
+                    <h2>Y tú, desde tu celular</h2>
+                    <p>La app de CERTI es la misma para tus clientes y para ti. Tú ves el panel; ellos no.</p>
+                </div>
+
+                <div class="rejilla rejilla-3">
+                    <div class="paso">
+                        <div class="paso-num">1</div>
+                        <h3>La agenda del día</h3>
+                        <p>Quién viene, a qué hora y con quién. Te avisa en el momento en que entra una reserva.</p>
+                    </div>
+                    <div class="paso">
+                        <div class="paso-num">2</div>
+                        <h3>Apuntas al que llega sin cita</h3>
+                        <p>Entra alguien de la calle: lo metes en el hueco libre y deja de estar disponible para todos.</p>
+                    </div>
+                    <div class="paso">
+                        <div class="paso-num">3</div>
+                        <h3>Cierras sabiendo cuánto hiciste</h3>
+                        <p>Turnos atendidos, servicios que más salen y cuánto suma cada local si tienes varios.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= LO QUE INCLUYE ================= -->
+        <section class="seccion seccion-clara">
+            <div class="envoltura">
+                <div class="seccion-cabeza">
+                    <h2>Lo que hace CERTI</h2>
+                    <p>Sin módulos que se pagan aparte. Todo esto entra desde el primer día.</p>
+                </div>
+
+                <div class="rejilla rejilla-3">
+                    <div class="tarjeta">
+                        <div class="tarjeta-icono">📅</div>
+                        <h3>Reservas sin choques</h3>
+                        <p>La base de datos impide dos citas a la misma hora con la misma persona. No es una comprobación en el celular: es una regla que no se puede saltar.</p>
+                    </div>
+                    <div class="tarjeta">
+                        <div class="tarjeta-icono">🔔</div>
+                        <h3>Recordatorios automáticos</h3>
+                        <p>El aviso sale del servidor, no del teléfono del cliente. Llega aunque no haya abierto la app en semanas.</p>
+                    </div>
+                    <div class="tarjeta">
+                        <div class="tarjeta-icono">👥</div>
+                        <h3>Tu equipo, con su horario</h3>
+                        <p>Cada persona tiene sus días, sus horas y los servicios que sabe hacer. El cliente ve quién le atiende antes de reservar.</p>
+                    </div>
+                    <div class="tarjeta">
+                        <div class="tarjeta-icono">🏪</div>
+                        <h3>Varios locales</h3>
+                        <p>Si tienes más de una sucursal, cada encargado ve la suya y tú ves el total de todas.</p>
+                    </div>
+                    <div class="tarjeta">
+                        <div class="tarjeta-icono">🚶</div>
+                        <h3>Clientes sin cita</h3>
+                        <p>El que entra por la puerta se apunta igual, con o sin cuenta. La agenda refleja la realidad del local.</p>
+                    </div>
+                    <div class="tarjeta">
+                        <div class="tarjeta-icono">⭐</div>
+                        <h3>Calificaciones</h3>
+                        <p>El cliente te califica y tú a él. Sabes quién nunca llega antes de guardarle el hueco del sábado.</p>
+                    </div>
+                    <div class="tarjeta">
+                        <div class="tarjeta-icono">🔁</div>
+                        <h3>Mover una cita</h3>
+                        <p>Se te complicó el día: mueves el turno y el cliente recibe el aviso con la hora nueva.</p>
+                    </div>
+                    <div class="tarjeta">
+                        <div class="tarjeta-icono">🚫</div>
+                        <h3>Días que no abres</h3>
+                        <p>Feriados, vacaciones o el día que cierras. Esas horas no se ofrecen y no hay que explicar nada.</p>
+                    </div>
+                    <div class="tarjeta">
+                        <div class="tarjeta-icono">📊</div>
+                        <h3>Reportes</h3>
+                        <p>Cuántos turnos, cuánto suman y qué servicio se lleva el día. Por local y por persona.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= PARA QUIÉN =================
+             Los dieciséis rubros son los mismos del catálogo `business_categories`
+             y los mismos que ofrece el formulario de alta. Si algún día se añade
+             uno, se añade en los tres sitios. -->
+        <section class="seccion seccion-oscura" id="rubros">
+            <div class="envoltura">
+                <div class="seccion-cabeza">
+                    <h2>Si trabajas con citas, es para ti</h2>
+                    <p>
+                        CERTI no entiende de gremios: entiende de servicios, duraciones
+                        y personas que atienden. Da igual que vendas cortes, consultas,
+                        revisiones o clases.
+                    </p>
+                </div>
+
+                <div class="rejilla rejilla-4">
+                    <div class="rubro"><span class="emo">💈</span><b>Barberías</b></div>
+                    <div class="rubro"><span class="emo">💇</span><b>Salones de belleza</b></div>
+                    <div class="rubro"><span class="emo">💅</span><b>Uñas</b></div>
+                    <div class="rubro"><span class="emo">✨</span><b>Centros de estética</b></div>
+                    <div class="rubro"><span class="emo">💆</span><b>Spa y masajes</b></div>
+                    <div class="rubro"><span class="emo">🩺</span><b>Clínicas y consultorios</b></div>
+                    <div class="rubro"><span class="emo">🦷</span><b>Odontología</b></div>
+                    <div class="rubro"><span class="emo">🐕</span><b>Veterinarias</b></div>
+                    <div class="rubro"><span class="emo">🏋️</span><b>Entrenamiento y fitness</b></div>
+                    <div class="rubro"><span class="emo">🔧</span><b>Talleres mecánicos</b></div>
+                    <div class="rubro"><span class="emo">💻</span><b>Reparación tecnológica</b></div>
+                    <div class="rubro"><span class="emo">🏠</span><b>Servicios para el hogar</b></div>
+                    <div class="rubro"><span class="emo">🎨</span><b>Estudios de tatuajes</b></div>
+                    <div class="rubro"><span class="emo">🎓</span><b>Clases y tutorías</b></div>
+                    <div class="rubro"><span class="emo">📸</span><b>Fotografía</b></div>
+                    <div class="rubro"><span class="emo">➕</span><b>Y lo que no esté aquí</b></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= REGISTRO =================
+             No es un buzón de contacto: escribe en `subscription_requests`, la
+             MISMA tabla que la pantalla de suscripción de la app. La solicitud
+             aparece en el panel del superadministrador junto a las del móvil. -->
+        <section class="seccion" id="registro">
+            <div class="envoltura">
+                <div class="seccion-cabeza">
+                    <h2>Crea tu cuenta y pruébalo 30 días</h2>
+                    <p>
+                        Es el mismo registro que hay dentro de la app, solo que aquí no
+                        necesitas instalarla para empezar. Nosotros te montamos el negocio
+                        con tus servicios, tu gente y tus horarios.
+                    </p>
+                </div>
+
+                <div class="rejilla rejilla-2" style="gap:44px;align-items:start">
+                    <div class="demo-caja" id="registro-caja">
+                        <div id="registro-aviso" class="registro-aviso" hidden></div>
+
+                        <form id="form-registro" novalidate>
+                            <p class="trampa">
+                                <label>No rellenar:
+                                    <input id="empresa-web" name="empresa-web" tabindex="-1" autocomplete="off">
+                                </label>
+                            </p>
+
+                            <h3 class="registro-titulo">Tus datos</h3>
+
+                            <div class="campo">
+                                <label for="nombre">Tu nombre completo *</label>
+                                <input id="nombre" type="text" autocomplete="name" placeholder="Luis Rodríguez">
+                            </div>
+
+                            <div class="campo">
+                                <label for="correo">Tu correo *</label>
+                                <input id="correo" type="email" autocomplete="email" placeholder="tunegocio@gmail.com">
+                                <p class="campo-ayuda">Aquí te enviamos los datos para entrar.</p>
+                            </div>
+
+                            <div class="campo">
+                                <label for="telefono">Tu WhatsApp *</label>
+                                <div class="campo-prefijo">
+                                    <span>+593</span>
+                                    <input id="telefono" type="tel" inputmode="numeric" placeholder="991234567">
+                                </div>
+                                <p class="campo-ayuda">Entre 8 y 10 dígitos, sin el 0 del principio.</p>
+                            </div>
+
+                            <h3 class="registro-titulo">Tu negocio</h3>
+
+                            <div class="campo">
+                                <label for="negocio">Nombre del negocio *</label>
+                                <input id="negocio" type="text" placeholder="Centro Estético Aura">
+                            </div>
+
+                            <div class="campo">
+                                <label for="tipo">¿A qué se dedica? *</label>
+                                <select id="tipo">
+                                    <option value="">Elige una opción</option>
+                                </select>
+                            </div>
+
+                            <div class="campo">
+                                <label for="direccion">Dirección *</label>
+                                <input id="direccion" type="text" placeholder="Av. Principal 123 y Segunda">
+                            </div>
+
+                            <div class="campo">
+                                <label for="telefono-negocio">Teléfono del negocio *</label>
+                                <div class="campo-prefijo">
+                                    <span>+593</span>
+                                    <input id="telefono-negocio" type="tel" inputmode="numeric" placeholder="42345678">
+                                </div>
+                            </div>
+
+                            <div class="campo">
+                                <label for="descripcion">¿Qué ofreces? *</label>
+                                <textarea id="descripcion" placeholder="Atendemos tratamientos faciales, depilación y masajes. Somos cuatro personas y abrimos de martes a sábado."></textarea>
+                                <p class="campo-ayuda">
+                                    Mínimo 20 caracteres. <span id="cuenta-desc"></span>
+                                </p>
+                            </div>
+
+                            <div class="campo">
+                                <label for="volumen">¿Cuántos turnos manejas al mes? *</label>
+                                <select id="volumen">
+                                    <option value="">Elige una opción</option>
+                                </select>
+                            </div>
+
+                            <label class="campo-acepto">
+                                <input id="acepto" type="checkbox">
+                                <span>
+                                    Acepto los <a href="/condiciones" target="_blank">términos y condiciones</a>
+                                    y la <a href="/privacidad" target="_blank">política de privacidad</a>.
+                                </span>
+                            </label>
+
+                            <button type="submit" id="btn-registro" class="boton boton-oro" style="width:100%">
+                                Crear mi cuenta gratis
+                            </button>
+
+                            <p class="campo-ayuda" style="text-align:center;margin-top:14px">
+                                No pedimos tarjeta. No hay cobro automático.
+                            </p>
+                        </form>
+                    </div>
+
+                    <div class="demo-lado" style="background:var(--noche);color:#fff;border-radius:22px;padding:38px">
+                        <h3 style="font-size:1.35rem;font-weight:800;margin-bottom:10px">¿Prefieres que lo hagamos nosotros?</h3>
+                        <p style="color:#A8BACD;font-size:.97rem;margin-bottom:24px">
+                            Mándanos un WhatsApp y te registramos el negocio mientras
+                            hablamos. Sin formularios.
+                        </p>
+                        <a class="boton boton-oro" id="wsp" href="#" target="_blank" rel="noopener">
+                            Escribir por WhatsApp
+                        </a>
+
+                        <ul class="demo-lista">
+                            <li><span class="tic">✓</span><span><b>30 días completos</b>, con todo incluido. No es una versión recortada.</span></li>
+                            <li><span class="tic">✓</span><span><b>Empiezan al activarte</b>, no al registrarte. No pierdes días esperando.</span></li>
+                            <li><span class="tic">✓</span><span><b>Lo montamos nosotros</b>: cargamos tus servicios, tu equipo y tus horarios.</span></li>
+                            <li><span class="tic">✓</span><span><b>Sin tarjeta</b> y sin renovación automática. Se acaba y no pasa nada.</span></li>
+                            <li><span class="tic">✓</span><span><b>Tus datos son tuyos.</b> Si te vas, te los llevas.</span></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= CIERRE ================= -->
+        <section class="cierre">
+            <div class="envoltura">
+                <h2>¿Y si lo ves funcionando primero?</h2>
+                <p>
+                    Abre una reserva de ejemplo y recorre lo mismo que verá tu cliente.
+                    No hace falta registrarse ni bajar nada.
+                </p>
+                <div class="cierre-botones">
+                    <a href="/r/" class="boton boton-oscuro">Ver una reserva de ejemplo</a>
+                    <a href="#registro" class="boton boton-oro">Empieza gratis</a>
+                </div>
+                <p style="margin-top:28px;font-size:.9rem">
+                    ¿Eres cliente de un negocio que ya usa CERTI?
+                    <a id="play-link" href="#" target="_blank" rel="noopener" style="color:var(--noche);font-weight:700">
+                        Descarga la app
+                    </a>
+                    para llevar tus turnos contigo.
+                </p>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="pie-sitio">
+        <div class="envoltura">
+            <div class="pie-grid">
+                <div>
+                    <a href="/" class="marca" style="margin-bottom:14px">
+                        <img src="/logo.png" alt="">
+                        <b>CERTI</b>
+                    </a>
+                    <p style="max-width:22rem">
+                        La agenda de reservas para cualquier negocio que trabaje con citas.
+                        Un producto de Zyntech Solutions IT.
+                    </p>
+                </div>
+                <div>
+                    <h4>PRODUCTO</h4>
+                    <ul>
+                        <li><a href="#problema">El problema</a></li>
+                        <li><a href="#como">Cómo funciona</a></li>
+                        <li><a href="#rubros">Para quién</a></li>
+                        <li><a href="#registro">Empieza gratis</a></li>
+                        <li><a id="play-pie" href="#" target="_blank" rel="noopener">App para Android</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>LEGAL Y SOPORTE</h4>
+                    <ul>
+                        <li><a href="/privacidad">Política de privacidad</a></li>
+                        <li><a href="/condiciones">Términos y condiciones</a></li>
+                        <li><a href="/eliminar-cuenta">Eliminar mi cuenta</a></li>
+                        <li><a href="/soporte">Soporte</a></li>
+                        <li><a href="/soporte#clave">Recuperar contraseña</a></li>
+                        <li><a href="/panel">Panel para negocios</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="pie-baja">
+                <span>© <span id="anio">2026</span> Zyntech Solutions IT · Ecuador</span>
+                <span>CERTI es una marca de Zyntech Solutions IT</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- supabase-js desde CDN: el mismo cliente que usa la app móvil, corriendo
+         en el navegador. Sin build y sin servidor. -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+    <script src="/config.js"></script>
+    <script src="/registro.js"></script>
+    <script>
+        // Enlaces y detalles que dependen de config.js. Cambiar un WhatsApp o la
+        // ficha de Play es tocar un solo fichero, no buscar por todo el sitio.
+        (function () {
+            var c = window.CERTI_CONFIG || {};
+
+            var wsp = document.getElementById('wsp');
+            if (wsp) {
+                if (c.WHATSAPP) {
+                    wsp.href = 'https://wa.me/' + c.WHATSAPP + '?text=' +
+                        encodeURIComponent('Hola, quiero registrar mi negocio en CERTI.');
+                } else {
+                    wsp.remove();   // sin número, no se deja un botón muerto
+                }
+            }
+
+            ['play-link', 'play-pie'].forEach(function (id) {
+                var a = document.getElementById(id);
+                if (!a) return;
+                if (c.PLAY_STORE) a.href = c.PLAY_STORE;
+                else a.removeAttribute('href');
+            });
+
+            document.getElementById('anio').textContent = new Date().getFullYear();
+
+            // La maqueta va rotando entre rubros. Enseña mejor que una frase que
+            // CERTI no es de un solo gremio.
+            var EJEMPLOS = [
+                { negocio: 'Barbería Don Luis',     servicio: 'Corte clásico · 30 min · $8',      quien: 'HOY · CON CARLOS' },
+                { negocio: 'Centro Estético Aura',  servicio: 'Limpieza facial · 45 min · $25',   quien: 'HOY · CON MARÍA' },
+                { negocio: 'Taller Andrade',        servicio: 'Cambio de aceite · 40 min · $30',  quien: 'HOY · CON JORGE' },
+                { negocio: 'Veterinaria Patitas',   servicio: 'Consulta general · 30 min · $15',  quien: 'HOY · CON DRA. PEÑA' },
+                { negocio: 'Consultorio Dental',    servicio: 'Profilaxis · 45 min · $35',        quien: 'HOY · CON DR. VERA' }
+            ];
+
+            var elNegocio  = document.getElementById('demo-negocio');
+            var elServicio = document.getElementById('demo-servicio');
+            var elQuien    = document.getElementById('demo-quien');
+
+            // Solo rota si hay a quién enseñárselo y si no molesta: quien pidió
+            // menos animación en su sistema se queda con el primer ejemplo.
+            var quieto = window.matchMedia &&
+                         window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+            if (elNegocio && !quieto) {
+                var i = 0;
+                setInterval(function () {
+                    i = (i + 1) % EJEMPLOS.length;
+                    var e = EJEMPLOS[i];
+                    [elNegocio, elServicio, elQuien].forEach(function (el) {
+                        el.style.transition = 'opacity .25s';
+                        el.style.opacity = '0';
+                    });
+                    setTimeout(function () {
+                        elNegocio.textContent  = e.negocio;
+                        elServicio.textContent = e.servicio;
+                        elQuien.textContent    = e.quien;
+                        [elNegocio, elServicio, elQuien].forEach(function (el) {
+                            el.style.opacity = '1';
+                        });
+                    }, 250);
+                }, 3200);
+            }
+        })();
+    </script>
+</body>
+</html>
