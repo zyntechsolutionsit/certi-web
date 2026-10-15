@@ -422,13 +422,33 @@
                     <a href="/r/" class="boton boton-oscuro">Ver una reserva de ejemplo</a>
                     <a href="#registro" class="boton boton-oro">Empieza gratis</a>
                 </div>
-                <p style="margin-top:28px;font-size:.9rem">
-                    ¿Eres cliente de un negocio que ya usa CERTI?
-                    <a id="play-link" href="#" target="_blank" rel="noopener" style="color:var(--noche);font-weight:700">
-                        Descarga la app
+            </div>
+        </section>
+
+        <!-- ================= DESCARGA DE LA APP =================
+             Banda aparte y oscura a propósito. Todo lo de arriba le habla al
+             dueño del negocio; esto le habla a su cliente, que es otra persona
+             con otra necesidad. Separarlo visualmente evita que lo lea como
+             una función más del producto y lo pase de largo. -->
+        <section class="banda-app" id="app">
+            <div class="envoltura banda-app-caja">
+                <img src="/logo.png" alt="" class="banda-app-logo">
+
+                <div class="banda-app-texto">
+                    <span class="banda-app-sello">PARA CLIENTES</span>
+                    <h2>¿Ya reservas en un negocio que usa CERTI?</h2>
+                    <p>
+                        Lleva tus turnos en el celular: recordatorio antes de cada
+                        cita, tu historial completo y cancelar sin tener que llamar.
+                    </p>
+                </div>
+
+                <div class="banda-app-accion">
+                    <a id="play-link" class="boton boton-oro" href="#" target="_blank" rel="noopener">
+                        Descargar para Android
                     </a>
-                    para llevar tus turnos contigo.
-                </p>
+                    <span class="banda-app-nota">Gratis · Google Play</span>
+                </div>
             </div>
         </section>
 
@@ -500,8 +520,16 @@
             ['play-link', 'play-pie'].forEach(function (id) {
                 var a = document.getElementById(id);
                 if (!a) return;
-                if (c.PLAY_STORE) a.href = c.PLAY_STORE;
-                else a.removeAttribute('href');
+                if (c.PLAY_STORE) { a.href = c.PLAY_STORE; return; }
+
+                // Sin ficha de Play no se deja un boton que no lleva a ningun
+                // sitio. La banda entera se esconde; el enlace del pie, solo el.
+                if (id === 'play-link') {
+                    var banda = document.getElementById('app');
+                    if (banda) banda.remove();
+                } else {
+                    a.remove();
+                }
             });
 
             document.getElementById('anio').textContent = new Date().getFullYear();
