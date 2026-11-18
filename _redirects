@@ -42,6 +42,14 @@
 # devolvería 404.
 #
 # /r/ a secas, sin negocio, muestra el listado de negocios disponibles.
+#
+# CUIDADO al tocar reservar.html: como esta regla se come TODO lo que cuelga de
+# /r/, sus enlaces a ficheros tienen que ir con barra inicial —/styles.css, no
+# styles.css—. Con la forma relativa, el navegador pide /r/styles.css, esa ruta
+# no existe, y esta misma regla le devuelve el HTML de reservar.html con estado
+# 200. El navegador recibe HTML donde espera CSS y donde espera JavaScript: la
+# pagina sale sin estilos y clavada en «Cargando...», sin un solo error visible.
+# Es lo que pasaba hasta el 18 de noviembre de 2026.
 /r/*     /reservar.html   200
 /r/      /reservar.html   200
 /r       /reservar.html   200
