@@ -77,9 +77,31 @@ a { color: inherit; }
 }
 .barra-nav a:hover { color: var(--dorado); }
 
+/* Descargar la app, en la barra. Con borde para que no se lea como uno más
+   de los enlaces de sección, pero sin relleno: el dorado macizo es del
+   «Empieza gratis», que es la acción que de verdad importa aquí. */
+.barra-nav a.barra-descarga {
+    color: var(--dorado-claro);
+    border: 1px solid rgba(201, 168, 76, .4);
+    padding: 7px 14px; border-radius: 999px;
+    font-size: 13px; font-weight: 700;
+}
+.barra-nav a.barra-descarga:hover {
+    background: rgba(201, 168, 76, .12);
+    color: var(--dorado-claro);
+}
+
 /* En móvil los enlaces sobran: el botón es lo único que importa. */
 @media (max-width: 720px) {
     .barra-nav a:not(.boton) { display: none; }
+
+    /* Este sí se queda. En un teléfono es justo donde tiene sentido pulsarlo,
+       que es lo contrario de esconderlo. Se abrevia para que quepa al lado del
+       botón sin apretar la barra. */
+    .barra-nav a.barra-descarga {
+        display: inline-flex;
+        padding: 6px 11px; font-size: 12px;
+    }
 }
 
 /* ---------- Botones ---------- */
@@ -144,6 +166,29 @@ a { color: inherit; }
 .heroe-nota {
     margin-top: 22px; font-size: 13.5px; color: #8FACC7;
     display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+}
+
+/* Descarga en la portada. Va debajo de la nota, en su propia línea, para que
+   se vea sin tener que bajar hasta la banda del final. */
+.heroe-app {
+    margin-top: 14px;
+    display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+}
+.heroe-app a {
+    color: var(--dorado-claro); text-decoration: none;
+    font-size: 14px; font-weight: 700;
+    border-bottom: 1px solid rgba(201, 168, 76, .45);
+}
+.heroe-app a:hover { color: #fff; border-bottom-color: #fff; }
+
+/* «Solo Android» como etiqueta y no como letra pequeña: tiene que leerse antes
+   de pulsar, no después de llegar a Google Play con un iPhone en la mano. */
+.heroe-app-solo {
+    background: rgba(143, 172, 199, .14);
+    border: 1px solid rgba(143, 172, 199, .3);
+    color: #A8BACD;
+    padding: 3px 9px; border-radius: 999px;
+    font-size: 11.5px; font-weight: 700; letter-spacing: .3px;
 }
 
 /* ---------- Maqueta del teléfono ---------- */
@@ -481,6 +526,20 @@ a { color: inherit; }
     align-items: center; gap: 9px;
 }
 .banda-app-nota { font-size: .8rem; color: #8FACC7; }
+
+/* El aviso de iPhone, al lado del botón. Lo mismo que arriba: enterarse
+   después de pulsar es la peor forma de enterarse. */
+.banda-app-ios {
+    font-size: .78rem; line-height: 1.45; text-align: center;
+    color: #8FACC7;
+    border-top: 1px solid rgba(143, 172, 199, .22);
+    padding-top: 9px; max-width: 15rem;
+}
+
+.banda-app-opcional {
+    margin-top: 8px;
+    font-size: .88rem !important; color: #8FACC7 !important;
+}
 
 /* En movil se apila y se centra. El boton a todo el ancho, porque en un
    telefono es donde mas sentido tiene pulsarlo. */

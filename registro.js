@@ -196,25 +196,16 @@
         boton.disabled = true;
         boton.textContent = 'Enviando…';
 
-        // Se comprueba primero si ese correo ya pidió el alta, igual que la app.
-        // Si RLS bloquea la lectura —lo normal, porque sin sesión no se puede
-        // leer esta tabla— el error se ignora a propósito: el índice único de la
-        // base es quien decide de verdad, y este paso solo sirve para dar un
-        // mensaje mejor cuando sí se puede leer.
-        sb.from('subscription_requests')
-            .select('id, status')
-            .eq('admin_email', d.adminEmail)
-            .maybeSingle()
-            .then(function (previo) {
-                if (previo && previo.data) {
-                    if (previo.data.status === 'pending') {
-                        throw { propio: 'Ya tienes una solicitud pendiente con este correo. Te contactamos pronto.' };
-                    }
-                    if (previo.data.status === 'approved') {
-                        throw { propio: 'Este correo ya tiene una cuenta activa. Entra desde la app.' };
-                    }
-                }
-
+        // Aquí había un SELECT previo para avisar de los duplicados antes de
+        // insertar. Se quitó porque nunca leyó nada: sin sesión, `anon` solo
+        // tiene permiso de INSERT sobre esta tabla, así que la consulta
+        // devolvía cero filas siempre y sus dos avisos no se mostraron jamás.
+        //
+        // Quien decide es la base, y ahí no hay forma de colarse:
+        //   · el índice único del script 22 → una sola solicitud viva
+        //   · el disparador del script 26   → un correo, una empresa
+        Promise.resolve()
+            .then(function () {
                 return sb.from('subscription_requests').insert({
                     admin_full_name:  d.adminName,
                     admin_email:      d.adminEmail,
@@ -242,9 +233,22 @@
                     mostrar(err.propio, 'aviso');
                     return;
                 }
-                // 23505 = clave duplicada. Lo lanza el índice único del script 22.
+                // 23505 = clave duplicada. Lo lanza el índice único del script 22
+                // cuando ese correo ya tiene una solicitud en marcha, sea que la
+                // mandó desde aquí o desde la app.
                 if (err && err.code === '23505') {
-                    mostrar('Ya existe una solicitud con este correo. Te contactamos pronto.', 'aviso');
+                    mostrar(
+                        'Ya hay una solicitud en marcha con este correo. ' +
+                        'Te escribimos por WhatsApp en cuanto la revisemos.',
+                        'aviso'
+                    );
+                    return;
+                }
+                // P0101 y P0102 los lanza el disparador del script 26: ese correo
+                // ya administra un negocio. El mensaje llega desde la base con el
+                // nombre del negocio dentro, así que se muestra tal cual.
+                if (err && (err.code === 'P0101' || err.code === 'P0102')) {
+                    mostrar(err.message, 'aviso');
                     return;
                 }
                 console.error('[Registro]', err);

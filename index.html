@@ -34,6 +34,9 @@
                 <a href="#problema">El problema</a>
                 <a href="#como">Cómo funciona</a>
                 <a href="#rubros">Para quién</a>
+                <!-- La descarga vivía solo en una banda al final. Quien mira la
+                     portada y se va no la veía nunca. -->
+                <a href="#app" class="barra-descarga">Descargar app</a>
                 <a href="#registro" class="boton boton-oro boton-chico">Empieza gratis</a>
             </nav>
         </div>
@@ -65,6 +68,17 @@
                         <span>✓ Tu cliente no descarga nada</span>
                         <span>·</span>
                         <span>✓ Listo en una tarde</span>
+                    </p>
+
+                    <!-- La app es opcional —se reserva igual desde el enlace,
+                         sin instalar nada—, así que va como añadido y no como
+                         requisito. Pero con el Android bien dicho: enterarse
+                         después de bajar hasta el final es peor. -->
+                    <p class="heroe-app">
+                        <a id="play-heroe" href="#" target="_blank" rel="noopener">
+                            ↓ Descargar la app
+                        </a>
+                        <span class="heroe-app-solo">Solo Android</span>
                     </p>
                 </div>
 
@@ -443,6 +457,10 @@
                         Lleva tus turnos en el celular: recordatorio antes de cada
                         cita, tu historial completo y cancelar sin tener que llamar.
                     </p>
+                    <p class="banda-app-opcional">
+                        No es obligatoria: con el enlace del negocio se reserva
+                        igual, desde cualquier teléfono, sin instalar nada.
+                    </p>
                 </div>
 
                 <div class="banda-app-accion">
@@ -450,6 +468,12 @@
                         Descargar para Android
                     </a>
                     <span class="banda-app-nota">Gratis · Google Play</span>
+                    <!-- Dicho aquí, al lado del botón, y no en una letra
+                         pequeña del pie. -->
+                    <span class="banda-app-ios">
+                        Por ahora solo para Android.<br>
+                        Todavía no hay versión para iPhone.
+                    </span>
                 </div>
             </div>
         </section>
@@ -519,16 +543,21 @@
                 }
             }
 
-            ['play-link', 'play-pie'].forEach(function (id) {
+            ['play-link', 'play-pie', 'play-heroe'].forEach(function (id) {
                 var a = document.getElementById(id);
                 if (!a) return;
                 if (c.PLAY_STORE) { a.href = c.PLAY_STORE; return; }
 
                 // Sin ficha de Play no se deja un boton que no lleva a ningun
-                // sitio. La banda entera se esconde; el enlace del pie, solo el.
+                // sitio. La banda entera se esconde; los enlaces sueltos, solo
+                // ellos. El de la portada se lleva por delante su linea entera,
+                // que si no dejaria el «Solo Android» huerfano.
                 if (id === 'play-link') {
                     var banda = document.getElementById('app');
                     if (banda) banda.remove();
+                } else if (id === 'play-heroe') {
+                    var linea = a.closest('.heroe-app');
+                    if (linea) { linea.remove(); } else { a.remove(); }
                 } else {
                     a.remove();
                 }
