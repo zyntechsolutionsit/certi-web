@@ -278,11 +278,15 @@
                 '</h3>' +
                 '<p style="color:var(--gris);margin-bottom:8px">' +
                     'Recibimos el alta de <b>' + escapar(d.companyName) + '</b>. ' +
-                    'Te escribimos hoy mismo al <b>' + escapar(d.adminEmail) + '</b> ' +
-                    'con los datos para entrar.' +
+                    'Te escribimos <b>por WhatsApp</b> al <b>+' + PREFIJO_PAIS +
+                    ' ' + escapar(d.adminPhone) + '</b> con tu contraseña para entrar.' +
+                '</p>' +
+                '<p style="color:var(--gris);margin-bottom:8px;font-size:.92rem">' +
+                    'Revisa WhatsApp, no el correo: no enviamos correos. ' +
+                    'Tu correo es tu usuario, nada más.' +
                 '</p>' +
                 '<p style="color:var(--gris);font-size:.9rem">' +
-                    'Tus 30 días gratis empiezan cuando activemos la cuenta, no ahora. ' +
+                    'Tus 21 días gratis empiezan cuando activemos la cuenta, no ahora. ' +
                     'No pierdes días esperando.' +
                 '</p>' +
                 wsp +
