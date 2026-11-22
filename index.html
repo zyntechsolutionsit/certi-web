@@ -518,6 +518,18 @@
             <div class="pie-baja">
                 <span>© <span id="anio">2026</span> Zyntech Solutions IT · Ecuador</span>
                 <span>CERTI es una marca de Zyntech Solutions IT</span>
+                <!-- SELLO DE VERSION: la fecha de la ultima subida a Netlify.
+                     Esta aqui porque durante un mes entero el sitio en vivo
+                     sirvio una version vieja sin que nada lo delatara: los
+                     cambios se subian a GitHub y se quedaban ahi. Desde fuera no
+                     habia forma de saberlo salvo leer el texto y acordarse de
+                     que decia antes.
+
+                     Para comprobarlo en un segundo, desde cualquier terminal:
+                         curl -s https://certi-reservas.netlify.app/ | grep sello
+                     Si la fecha no es la de tu ultima subida, Netlify no
+                     desplego. Actualizala en cada despliegue. -->
+                <span id="sello" style="opacity:.35;font-size:.78rem">v2026-11-22</span>
             </div>
         </div>
     </footer>
