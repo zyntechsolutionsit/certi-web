@@ -364,11 +364,16 @@
                             </div>
 
                             <div class="campo">
-                                <label for="telefono-negocio">Teléfono del negocio *</label>
+                                <label for="telefono-negocio">Celular del negocio *</label>
                                 <div class="campo-prefijo">
                                     <span>+593</span>
-                                    <input id="telefono-negocio" type="tel" inputmode="numeric" placeholder="42345678">
+                                    <!-- Ejemplo de CELULAR, no de convencional. Con el +593
+                                         delante, un «42345678» invita a escribir el fijo de
+                                         Guayaquil, y a ese numero no se le puede escribir por
+                                         WhatsApp: es justo por donde se contacta al negocio. -->
+                                    <input id="telefono-negocio" type="tel" inputmode="numeric" placeholder="991234567">
                                 </div>
+                                <p class="campo-ayuda">Un celular, no un convencional: por ahí te contactan tus clientes.</p>
                             </div>
 
                             <div class="campo">
@@ -529,7 +534,7 @@
                          curl -s https://certi-reservas.netlify.app/ | grep sello
                      Si la fecha no es la de tu ultima subida, Netlify no
                      desplego. Actualizala en cada despliegue. -->
-                <span id="sello" style="opacity:.35;font-size:.78rem">v2026-11-22</span>
+                <span id="sello" style="opacity:.35;font-size:.78rem">v2026-12-02</span>
             </div>
         </div>
     </footer>
