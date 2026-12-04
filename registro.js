@@ -22,6 +22,28 @@
     var cfg = window.CERTI_CONFIG || {};
     var sb = window.supabase.createClient(cfg.SUPABASE_URL, cfg.SUPABASE_ANON_KEY);
 
+    // Las ciudades vienen de la base, no escritas a mano aqui: si se listan en
+    // dos sitios, el dia que se añada una, uno de los dos se queda viejo.
+    // Llegan ya ordenadas de mayor a menor por el campo `orden`.
+    (function cargarCiudades() {
+        var sel = document.getElementById('ciudad');
+        if (!sel) return;
+        sb.from('ciudades').select('id, nombre, provincia')
+          .eq('activa', true).order('orden', { ascending: true })
+          .then(function (r) {
+              if (r.error || !r.data || !r.data.length) {
+                  sel.innerHTML = '<option value="">No se pudieron cargar</option>';
+                  return;
+              }
+              sel.innerHTML = '<option value="">Elige tu ciudad</option>' +
+                  r.data.map(function (c) {
+                      var v = escapar(c.nombre + ', ' + c.provincia);
+                      return '<option value="' + v + '">' + escapar(c.nombre) +
+                             ' - ' + escapar(c.provincia) + '</option>';
+                  }).join('');
+          });
+    })();
+
     // Espejo del catálogo `business_categories`. Va escrito a mano a propósito:
     // este formulario es previo a tener cuenta y no puede leer una tabla
     // protegida por RLS. Mismo orden y mismos textos que la app, porque el valor
@@ -133,6 +155,9 @@
         if (d.companyAddress.length < 5) {
             return fallar('direccion', 'Falta la dirección del negocio.');
         }
+        if (!d.ciudad) {
+            return fallar('ciudad', 'Elige la ciudad de tu negocio.');
+        }
         if (d.companyPhone.length < 8 || d.companyPhone.length > 10) {
             return fallar('telefono-negocio', 'El teléfono del negocio debe tener entre 8 y 10 dígitos, sin el 0.');
         }
@@ -183,6 +208,8 @@
             adminName:      v('nombre'),
             adminEmail:     v('correo').toLowerCase(),
             adminPhone:     soloDigitosLocales(v('telefono')),
+            ciudad:         v('ciudad'),
+            referencia:     v('referencia'),
             companyName:    v('negocio'),
             companyAddress: v('direccion'),
             companyPhone:   soloDigitosLocales(v('telefono-negocio')),
@@ -214,6 +241,8 @@
                     admin_phone:      '+' + PREFIJO_PAIS + d.adminPhone,
                     company_name:     d.companyName,
                     company_address:  d.companyAddress,
+                    ciudad:           d.ciudad || null,
+                    referencia:       d.referencia || null,
                     company_phone:    '+' + PREFIJO_PAIS + d.companyPhone,
                     company_description: d.companyDesc,
                     company_type:     d.companyType,

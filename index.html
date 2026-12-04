@@ -364,6 +364,21 @@
                             </div>
 
                             <div class="campo">
+                                <label for="ciudad">Ciudad *</label>
+                                <select id="ciudad">
+                                    <option value="">Cargando ciudades…</option>
+                                </select>
+                                <p class="campo-ayuda">País: Ecuador</p>
+                            </div>
+
+                            <div class="campo">
+                                <label for="referencia">Referencia</label>
+                                <input id="referencia" type="text" maxlength="160"
+                                       placeholder="Al lado de la pastelería Carlitos">
+                                <p class="campo-ayuda">Cómo llegar, en palabras. Es lo que de verdad usa la gente.</p>
+                            </div>
+
+                            <div class="campo">
                                 <label for="telefono-negocio">Celular del negocio *</label>
                                 <div class="campo-prefijo">
                                     <span>+593</span>
@@ -534,7 +549,7 @@
                          curl -s https://certi-reservas.netlify.app/ | grep sello
                      Si la fecha no es la de tu ultima subida, Netlify no
                      desplego. Actualizala en cada despliegue. -->
-                <span id="sello" style="opacity:.35;font-size:.78rem">v2026-12-02</span>
+                <span id="sello" style="opacity:.35;font-size:.78rem">v2026-12-04</span>
             </div>
         </div>
     </footer>
