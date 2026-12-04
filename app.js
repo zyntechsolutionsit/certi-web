@@ -160,12 +160,36 @@
 
     function cargarServicios() {
         cargando();
+        // SIN `description`: esa columna NO existe en `services`.
+        //
+        // Pedirla hacia que PostgREST devolviera 400 («column
+        // services.description does not exist»), `r.data` quedaba en null y
+        // la pagina mostraba «Este negocio todavia no publico sus
+        // servicios» — en TODOS los negocios, tuvieran los que tuvieran.
+        // Es decir: el enlace que el negocio le pasa a su cliente, que es
+        // la pieza central del producto, no funcionaba para nadie.
+        //
+        // No se arregla creando la columna porque la app tampoco la
+        // escribe: no hay ningun sitio donde el dueno pueda teclear una
+        // descripcion. Crearla solo anadiria un campo vacio.
+        //
+        // Si algun dia la app deja describir servicios, hay que ANADIRLA
+        // primero a la base y solo despues volver a pedirla aqui.
         return sb.from('services')
-            .select('id, name, description, duration_minutes, price_cents')
+            .select('id, name, duration_minutes, price_cents')
             .eq('business_id', estado.negocio.id)
             .eq('active', true)
             .order('name')
             .then(function (r) {
+                // Un error de consulta NO es lo mismo que un negocio sin
+                // servicios, y confundirlos fue justo lo que escondio el
+                // fallo de arriba durante semanas. Si falla, se dice.
+                if (r.error) {
+                    console.error('servicios:', r.error.message);
+                    estado.servicios = null;
+                    return pintar('<div class="aviso aviso-error">No pudimos cargar los servicios. ' +
+                        'Vuelve a intentarlo en un momento.</div>' + botonWhatsApp());
+                }
                 estado.servicios = r.data || [];
                 // Si el visitante viene de identificarse con Google, se le
                 // devuelve directo a confirmar en lugar de hacerle repetir
@@ -188,8 +212,7 @@
             h += '<button class="opcion" data-servicio="' + s.id + '">' +
                 '<div class="opcion-cuerpo">' +
                 '<div class="opcion-titulo">' + escapar(s.name) + '</div>' +
-                '<div class="opcion-nota">' + s.duration_minutes + ' min' +
-                (s.description ? ' · ' + escapar(s.description) : '') + '</div>' +
+                '<div class="opcion-nota">' + s.duration_minutes + ' min</div>' +
                 '</div>' +
                 '<div class="opcion-precio">' + dinero(s.price_cents) + '</div>' +
                 '</button>';
