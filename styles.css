@@ -53,6 +53,11 @@ body {
 
 .negocio-nombre { font-size: 26px; font-weight: 800; line-height: 1.2; }
 .negocio-meta { color: #8FACC7; font-size: 13px; margin-top: 6px; }
+/* La referencia: «al lado de la pasteleria Carlitos».
+   Va en dorado y en cursiva para que no se confunda con la direccion
+   formal de la linea de arriba. Son dos cosas distintas y el que llega
+   por primera vez usa esta, no aquella. */
+.negocio-referencia { color: #C9A84C; font-style: italic; margin-top: 4px; }
 .negocio-estrellas { color: var(--dorado); font-size: 14px; margin-top: 8px; font-weight: 600; }
 
 /* ---------- Pasos ---------- */

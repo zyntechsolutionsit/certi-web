@@ -125,7 +125,11 @@
             if (!slug) return directorio();
 
             return sb.from('businesses')
-                .select('id, name, slug, description, address, phone, whatsapp, timezone, active, rating_avg, rating_count')
+                // `referencia` y la ciudad, que es a donde va el cliente.
+                // Sin ellas, la pagina sabia como se llama el negocio pero
+                // no como llegar, que es justo lo que el visitante viene a
+                // averiguar.
+                .select('id, name, slug, description, address, referencia, phone, whatsapp, timezone, active, rating_avg, rating_count, ciudades ( nombre, provincia )')
                 .eq('slug', slug)
                 .maybeSingle()
                 .then(function (res) {
@@ -151,7 +155,16 @@
         $('portada').innerHTML =
             '<div class="portada-marca"><img src="logo.png" alt=""><span>CERTI</span></div>' +
             '<div class="negocio-nombre">' + escapar(n.name) + '</div>' +
-            (n.address ? '<div class="negocio-meta">' + escapar(n.address) + '</div>' : '') +
+            (n.address ? '<div class="negocio-meta">' + escapar(n.address) +
+                (n.ciudades && n.ciudades.nombre
+                    ? ' · ' + escapar(n.ciudades.nombre) : '') + '</div>' : '') +
+            // En Ecuador media ciudad se orienta por referencias, no por
+            // numeracion. Para quien va por primera vez, esta linea vale
+            // mas que la direccion formal.
+            (n.referencia
+                ? '<div class="negocio-meta negocio-referencia">' +
+                  escapar(n.referencia) + '</div>'
+                : '') +
             estrellas;
         document.title = n.name + ' · Reservar turno';
     }
@@ -477,7 +490,7 @@
 
         cargando();
         sb.from('businesses')
-            .select('id, name, slug, address, rating_avg, rating_count')
+            .select('id, name, slug, address, referencia, rating_avg, rating_count, ciudades ( nombre )')
             .eq('active', true)
             .order('name')
             .limit(100)
@@ -489,14 +502,20 @@
 
                 pintar('<h1 class="titulo-paso">Negocios disponibles</h1>' +
                     '<p class="sub-paso">Elige dónde quieres reservar.</p>' +
-                    '<input class="buscador" id="buscar" placeholder="Buscar por nombre…" autocomplete="off">' +
+                    '<input class="buscador" id="buscar" placeholder="Buscar por nombre, ciudad o zona…" autocomplete="off">' +
                     '<div id="lista"></div>');
 
                 function render(filtro) {
                     var f = (filtro || '').toLowerCase().trim();
                     var vis = lista.filter(function (n) {
+                        // Se busca tambien por ciudad y por referencia:
+                        // quien escribe «Urdesa» o «Cuenca» espera que le
+                        // salga algo, y no tiene por que saber que eso no
+                        // es parte de la direccion.
                         return !f || n.name.toLowerCase().indexOf(f) >= 0 ||
-                            (n.address || '').toLowerCase().indexOf(f) >= 0;
+                            (n.address || '').toLowerCase().indexOf(f) >= 0 ||
+                            (n.referencia || '').toLowerCase().indexOf(f) >= 0 ||
+                            ((n.ciudades && n.ciudades.nombre) || '').toLowerCase().indexOf(f) >= 0;
                     });
                     if (vis.length === 0) {
                         $('lista').innerHTML = '<div class="vacio">Ningún negocio coincide con esa búsqueda.</div>';
@@ -508,7 +527,11 @@
                         return '<a class="opcion" style="text-decoration:none" href="?n=' + encodeURIComponent(n.slug) + '">' +
                             '<div class="opcion-cuerpo">' +
                             '<div class="opcion-titulo">' + escapar(n.name) + '</div>' +
-                            '<div class="opcion-nota">' + escapar(n.address || 'Ecuador') + '</div>' +
+                            '<div class="opcion-nota">' +
+                            escapar(n.address || 'Ecuador') +
+                            (n.ciudades && n.ciudades.nombre
+                                ? ' · ' + escapar(n.ciudades.nombre) : '') +
+                            '</div>' +
                             '</div>' +
                             '<div class="opcion-precio" style="color:var(--dorado);font-size:13px">' + est + '</div>' +
                             '</a>';
