@@ -495,6 +495,16 @@
             .order('name')
             .limit(100)
             .then(function (r) {
+                // Un error de consulta no es «no hay negocios». Confundirlos
+                // es lo que mantuvo rota la pagina de reservas durante
+                // semanas: pedia una columna inexistente, PostgREST devolvia
+                // 400, y el visitante leia que el negocio no habia publicado
+                // nada. El mismo error, el mismo disfraz, aqui tambien.
+                if (r.error) {
+                    console.error('directorio:', r.error.message);
+                    return pintar('<div class="aviso aviso-error">No pudimos cargar la lista. ' +
+                        'Vuelve a intentarlo en un momento.</div>');
+                }
                 var lista = r.data || [];
                 if (lista.length === 0) {
                     return pintar('<div class="vacio">Todavía no hay negocios publicados.</div>');
